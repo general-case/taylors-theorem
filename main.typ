@@ -393,7 +393,7 @@ $ exists x:RR {x+1 = x} $
 Ok, with the discussion of mathematical fundamentals out of the way, let's move on to the main topic of this paper.
 
 
-= Objects relevant to Taylor's theorem
+= Objects relevant to Taylor's theorem <sec:relevant_objects>
 
 It's time to talk about the mathematical objects that are directly related to Taylor's theorem.
 Let's begin by laying out all of our _mathematical equipment_ on our workbench, so to speak, and look at each part to understand
@@ -898,6 +898,8 @@ the function we were approximating in the first place.
 Well, this happens for certain functions, and those functions are called _analytic functions_.
 The fact that the limit of Taylor polynomial becomes the exact function is a theorem, but there isn't a universally accepted name for that theorem.
 The most commonly used name I could find is "Convergence of Taylor Series Theorem", which is used in various papers from reputable universities.
+Another fairly common name is "Taylor series representation theorem".
+We'll talk about this theorem a bit more later.
 
 At last we are finally in a position to launch into the details of Taylor's theorem.
 
@@ -1808,6 +1810,8 @@ At that point, your polynomial won't just be an approximation of the function; i
 Also, as we learned earlier, an infinite degree polynomial is not really a polynomial; it's a power series.
 This is all subject to certain caveats of course, but that's true of almost anything we say in mathematics.
 
+Taylor series representation theorem
+
 
 = But how do we get the derivatives?
 
@@ -1977,12 +1981,12 @@ $
 
 Notice we did all of this without giving a way to calculate sine or cosine.
 
-There's one last piece of the puzzle that is needed before we can build the Maclaurin series for the sine function.
+There's one last piece of the puzzle that's needed before we can build the Maclaurin series for the sine function.
 We need to be able to evaluate the sine function and all of its derivatives at zero.
 We can get those values by making two more observations from our geometric model.
-The first one is when angle $theta$ is zero the height of point $P$ above the x-axis is zero, so we can confidently say that $sin 0 = 0$.
+First, when angle $theta$ is zero the height of point $P$ above the x-axis is zero, so we can confidently say that $sin 0 = 0$.
 Second, when angle $theta$ is zero the horizontal distance of point $P$ from the y-axis is exactly 1, so we can say that $cos 0 = 1$.
-Using these two observations and our derivatives we can evaluate all of the derivatives at zer, like this:
+Using these two observations and our derivatives we can evaluate all of the derivatives at zero, like this:
 
 $
 & sin 0 = 0 \
@@ -2053,11 +2057,12 @@ $
 
 How can we get the derivatives of $e^x$ from this original definition?
 Well, it turns out that's a pretty complicated process, which I won't try to do here,
-but the good news is we can go directly to Maclaurin series, so let's do that.
+but the good news is we can go directly to Maclaurin series, so let's do that instead.
 Notice the Euler's definition is the limit of a _binomial_.
 Now to expand a binomial we can always FOIL it, but once the power gets above 3 FOILing becomes very painful very quickly,
 and the power of our binomial is not just large, it's infinite!
-So instead we should use something called the _binomial theorem_, which is:
+So instead we should use something called the _binomial theorem_ to expand our binomial.
+The binomial theorem is this statement:
 
 $
 (a + b)^n = sum_(k=0)^n binom(n,k) a^(n-k) b^k
@@ -2074,9 +2079,11 @@ $
 binom(n,k) = n!/(k!(n-k)!)
 $
 
-The n choose k operator generates the rows of numbers in Pascal's triangle,
-which it turns out are exactly the coefficients of the terms of a binomial expansion.
-It is also used to count the number of combinations of things like hands of cards.
+The n-choose-k operator generates the rows of numbers in Pascal's triangle,
+where $n$ references the row and $k$ is the position of the number in the row, starting from the left.
+It turns out these numbers are exactly the coefficients of the terms in a binomial expansion.
+The n-choose-k operator is also used to count the number of combinations of things like hands of cards.
+It's used in a branch of mathematics called _combinatorics_ which is all about counting things.
 You can do your own research on-line to get more comfortable with the idea.
 
 Ok, let's plug in the $(1+x/n)$ binomial from Euler's definition into the binomial theorem and see what happens.
@@ -2139,6 +2146,7 @@ So the punch-line of all of these manipulations is:
 $
 e^x = lim_(n->oo) sum_(k=0)^n x^k/k!
 $
+<eq:exponential_function_maclaurin_series>
 
 We started with Euler's definition of the exponential function that essentially came out of the study of continuously compounded interest,
 and, by using the binomial theorem, we were able to go directly to the Maclaurin series for the exponential function.
@@ -2153,6 +2161,27 @@ If $e^0 = 1$ and $exp'(x) = exp(x)$ then the gradient of $e^x$ at $x=0$ is 1.
 All exponential functions pass through the point $(0,1)$, but none other than the exponential function has a slope of 1 at $x=0$.
 That makes $e^x$ kind of special, perhaps even _natural_.
 
+
+== Getting the derivatives of other functions
+
+You may be wondering if there is some kind of general procedure for getting the derivatives of a function,
+or perhaps some other standard way to figure out the Taylor series of a function directly, like we did for the exponential function
+in the previous section.
+Unfortunately, no such general procedure exists;
+the process for each function is bespoke and specific to the particular function.
+
+The good news is you can often figure out the Taylor series for some function from previously known Taylor series.
+Here's a super easy example. What's the Taylor series for $e^x^2$?
+Well, we already know the Taylor series for $e^x$, so why not just plug-in $x^2$ everywhere we see $x$.
+When we do that we get this:
+
+$
+e^x^2 = lim_(n->oo) sum_(k=0)^n x^(2k)/k!
+$
+<eq:exponential_polynomial_function_maclaurin_series>
+
+Not bad! So the situation is not quite as grim as it first appeared, and we can use this trick
+for a whole variety of other functions, like the trig functions for example, where we already know the Maclaurin series for sine and cosine.
 
 
 = Conclusion
