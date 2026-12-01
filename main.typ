@@ -157,7 +157,7 @@ will be stated explicitly. Many authors will say that if you have _mathematical 
 Having mathematical maturity means you have been exposed to a lot of math.
 
 
-== Objects
+== Mathematical objects <ssec:objects>
 
 If you asked a random person on the street or in Walmart, say, what is mathematics all about, they'd probably say
 something like it's all about numbers and calculating things.
@@ -242,11 +242,13 @@ atmosphere after the software calculated the wrong orbit trajectory
 because one component used metric units while another used imperial units.
 
 Ok, so we have introduced the names of the objects we want to talk about, but where do these objects live exactly?
-Well, some suggest that they might really exist in realm called the _Platonic Universe_, a place where perfect abstract forms exist.
+Do they even really exist?
+Well, some suggest that they might exist in realm called the _Platonic Universe_, a place where perfect abstract forms exist.
 I don't know if I'd go that far,
 but the objects do of course exist in your imagination and the shared imaginations of several people studying the same topic in math.
-Also, if you're modelling mathematical objects inside a computer program, they exist in the computer's memory.
-In a sense, mathematical objects exist in the same way that talking lions exist in a fantasy novel.
+Also, if you're modelling mathematical objects inside a computer program, then they exist in the computer's memory,
+on the stack or somewhere in the heap.
+In some sense, mathematical objects exist in the same way that talking lions or unicorns exist in a fantasy novel.
 
 Now here comes another one of those _intellectual handholds_.
 There are #underline[only two kinds of basic mathematical objects], sets and functions.
@@ -266,7 +268,7 @@ We can think of our simple set elements as being either sets or functions, but w
 to talk about their set or function properties.
 
 
-== Statements
+== Mathematical statements <ssec:statements>
 
 In everyday English, there are three kinds of sentences:
 
@@ -330,7 +332,7 @@ The names, however, classify the statements by purpose and how they came into be
 Needs work here!!
 
 
-== Quantifiers
+== Quantifiers <ssec:quantifiers>
 
 Before we look at the objects that are directly related to Taylor's theorem, let's briefly talk about the most important piece of
 mathematical machinery that you've (probably) never heard of, _quantifiers_.
@@ -404,7 +406,7 @@ but here we'll restrict our attention to the single variable (_univariate_) vers
 that's all we'll need to define the superstars of the function world -- sine, cosine, and exponential ($e^x$) -- in terms of Taylor series.
 
 
-== Polynomial functions
+== Polynomial functions <ssec:polynomial_functions>
 
 A polynomial function is a function whose body is a #underline[finite] sum of terms where each term is the product of a coefficient and
 a variable raised to a natural number (positive integer) power.
@@ -481,7 +483,7 @@ Currying is a little beyond the scope of this paper,
 but if you remember that subscripted _parameters_ are really just arguments you'll be fine.
 
 
-== Taylor polynomials
+== Taylor polynomials <ssec:taylor_polynomials>
 
 The whole point of the Taylor polynomial is to approximate some function $f$ at some point $c$,
 called the center, using a polynomial function. The reason for doing this is because polynomial functions are easy to compute.
@@ -692,7 +694,7 @@ We left a couple of questions regarding neighborhoods and how to get the derivat
 but we'll address those in due course.
 
 
-== Power series
+== Power series <ssec:power_series>
 
 Right of the bat, I'll point out that power series are functions.
 I make this point here to underscore that power series are different from the usual infinite series,
@@ -878,7 +880,7 @@ For example, the IOC for the sine function is $(oo,oo)$, i.e. the entire set of 
 Ok, so that concludes our example and concludes our discussion of power series. Let's keep going.
 
 
-== Taylor series
+== Taylor series <ssec:taylor_series>
 
 Fortunately, the Taylor series is easy to understand because it's just a power series with the same special coefficients
 that we already saw when discussing Taylor polynomials earlier.
@@ -911,7 +913,7 @@ We'll start with the basics and then gradually add in the technical details.
 At the end we'll do a simplification that will give us a more practical version of the theorem that we can use to build approximations.
 
 
-== The basics
+== The basics <ssec:basics>
 
 If you try to approximate one function, say $f$ with another function, say $g$, in most cases we're going to have a little something left over,
 a difference, which you can represent with yet another function, say $d$.
@@ -1097,7 +1099,7 @@ However, in order to formulate the preconditions, we first need to understand so
 that come from the world of calculus. Let's take a look at those next.
 
 
-== Properties of functions
+== Properties of functions <ssec:properties_of_functions>
 
 In order to define the preconditions of Taylor's theorem we must first understand four properties of functions that come from calculus.
 Recall that a property is nothing more than a mathematical statement about one or more mathematical objects.
@@ -1106,7 +1108,7 @@ but for each concept there is a basic _point_ version plus an _interval_ version
 At the end of the section we'll look at a way to make these properties more concise and readable using _macros_.
 
 
-=== Continuity at a point
+=== Continuity at a point <sssec:continuity_at_a_point>
 
 A function is continuous at a point, let's call it $a$, if the limit of the function as $x$ approaches $a$ is in fact $f(a)$.
 We can write this fact like this:
@@ -1249,7 +1251,7 @@ Macros are simply abbreviations for complicated mathematical statements, whereas
 Macros are part of the language; functions are objects in the mathematical universe.
 
 
-== Preconditions
+== Preconditions <ssec:preconditions>
 
 So now that we have a reasonable understanding of what it means for a function to be continuous and differentiable,
 both at a point and over a whole interval, we are ready to explain the preconditions that must exist
@@ -1342,7 +1344,7 @@ of statements are mostly called _hypotheses_.
 
 
 #pagebreak()
-== Stating the theorem in full
+== Stating the theorem in full <ssec:full_theorem>
 
 In the last section, I talked about the preconditions for the main part of Taylor's theorem,
 which we wrote down in @prop:theorem_basic[statement].
@@ -1381,7 +1383,7 @@ In the next section we'll see how we can relax the preconditions to make a more 
 
 
 #pagebreak()
-== A pragmatic version of Taylor's theorem
+== A pragmatic version of Taylor's theorem <ssec:pragmatic_theorem>
 
 The latest version of our statement from the previous section represents Taylor's theorem as it emerges from the proof.
 However, if we look closely at it there is a problem.
@@ -1439,7 +1441,7 @@ If the preconditions of the new pragmatic theorem are satisfied then so are the 
 Ok, it's time to take Taylor's theorem out for a spin and build some polynomial approximations.
 
 
-= Using Taylor's theorem
+= Using Taylor's theorem <sec:using_the_theorem>
 
 As I've already mentioned a few times, Taylor's theorem tells us that we can make a polynomial approximation of a function that we're
 interested in computing values for, and that we'll have some remainder or _error_ left over
@@ -1511,7 +1513,7 @@ and we'll figure out how big the degree of the Maclaurin polynomial needs to be 
 
 
 #pagebreak()
-== Approximating the sine function
+== Approximating the sine function <ssec:approximating_sine>
 
 We'll take a guess that a degree 5 Maclaurin polynomial will be accurate enough.
 Looking at the Remainder Estimation Theorem (RET) and the inequality for $M$,
@@ -1596,7 +1598,7 @@ And what's more, cosine works in exactly the same way.
 
 
 #pagebreak()
-== Approximating the exponential function
+== Approximating the exponential function <ssec:approximating_exponential>
 
 Ok so what's the story with a non-periodic function like the exponential function, $e^x$.
 Well, one thing we know about the exponential function is... it's exponential.
@@ -1662,7 +1664,7 @@ But what if we want to use the same Maclaurin polynomial for values larger than 
 We'll talk about that in the next section.
 
 
-== Approximating functions with larger values of x
+== Approximating functions with larger values of x <ssec:approximating_larger_values>
 
 So far we have looked at the error bounds for values of $x$ that are pretty close to the center.
 For sine, we chose $pi$ as our farthest point from the center, and for the exponential function we chose 3.
@@ -1798,7 +1800,7 @@ and we can always fiddle with the numbers to keep $r$ in $2^k dot e^r$ small, so
 is shifted to calculating the power of 2.
 
 
-= In the limit
+= In the limit <sec:in_the_limit>
 
 As we've seen Taylor's theorem is strictly a statement about the relationship of the polynomial approximation of a function to the remainder,
 aka the error.
@@ -1813,7 +1815,7 @@ This is all subject to certain caveats of course, but that's true of almost anyt
 Taylor series representation theorem
 
 
-= But how do we get the derivatives?
+= But how do we get the derivatives? <sec:getting_the_derivatives>
 
 We have one more loose end to tie up.
 The Taylor (or Maclaurin) series for a given function $f$ needs the derivatives of $f$, $f'$, $f''$, and so on,
@@ -1830,7 +1832,7 @@ Suffice it to say we can in fact pin down the precise behavior of a function by 
 without ever giving a _constructive_ definition of it.
 
 
-== Getting the derivatives of the sine function
+== Getting the derivatives of the sine function <ssec:getting_the_derivatives_sine>
 
 For the sine function, we'll start with a _non-constructive_ definition which we'll use to get the derivatives.
 Once we have the derivatives we'll build a _constructive_ definition using a Maclaurin series.
@@ -2023,7 +2025,7 @@ And there you have it.
 We took the non-constructive definition of sine derived from the geometric model and built a constructive Maclaurin series based definition.
 
 
-== Getting the derivatives of the exponential function
+== Getting the derivatives of the exponential function <ssec:getting_the_derivatives_exponential>
 
 Unlike the sine function, the exponential function doesn't have a geometric interpretation, so we can't use a geometric model
 to observe and define its properties mathematically like we did with sine.
@@ -2162,7 +2164,7 @@ All exponential functions pass through the point $(0,1)$, but none other than th
 That makes $e^x$ kind of special, perhaps even _natural_.
 
 
-== Getting the derivatives of other functions
+== Getting the derivatives of other functions <ssec:getting_the_derivatives_other>
 
 You may be wondering if there is some kind of general procedure for getting the derivatives of a function,
 or perhaps some other standard way to figure out the Taylor series of a function directly, like we did for the exponential function
@@ -2184,7 +2186,7 @@ Not bad! So the situation is not quite as grim as it first appeared, and we can 
 for a whole variety of other functions, like the trig functions for example, where we already know the Maclaurin series for sine and cosine.
 
 
-= Conclusion
+= Conclusion <sec:conclusion>
 
 
 #v(1fr)
