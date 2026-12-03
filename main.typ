@@ -321,15 +321,56 @@ so that you can write two objects are equal, $a=b$,
 and you can write that one object is a member of another _set_ object, $a in S$.
 It is the predicates that connect the language of logic to the mathematical objects so that you can form mathematical statements.
 
-I like to say predicate logic represents the place where the _logical rubber meets the mathematical road_.
+I like to say predicate logic is where the _logical rubber meets the mathematical road_.
 
 You've probably come across terms like _theorem_, _axiom_, _lemma_, _postulate_, _conjecture_, and _property_ in mathematics textbooks,
 and maybe you've wondered what those all mean so let's sort that out now.
 
 First off, they are all just mathematical statements.
-The names, however, classify the statements by purpose and how they came into being.
+The names, however, classify the statements by their status, purpose, and how they came into being.
+Let's take a look at each one:
 
-Needs work here!!
+/ Theorem: A statement that has a correct _proof_ associated with it that verifies that it's true.
+  A theorem is an important statement in mathematics that people are interested in.
+  Don't confuse the word _theorem_ with _theory_. The are different and I'll explain theory below.
+/ Lemma: Just like a theorem, a lemma has a correct proof associated with it, but it's not interesting in its own right.
+  It's more a means to an end that is used in a supporting role to prove theorems.
+/ Axiom: A statement that is true just because you, or someone, says it's true.
+  Every mathematical theory, has a few axioms that form the _base layer_ or foundation of the theory.
+  The theorems and lemmas are _derived_ or proved from the axioms.
+  An example would be the Peano axioms that form the foundation of the theory of the _natural numbers_, aka the whole numbers.
+  Now you don't have complete freedom to come up with any old collection of axioms.
+  The axioms must be consistent, that is you can't have two axioms that contradict one another.
+  Otherwise, your whole theory would be inconsistent.
+/ Postulate: Just a fancy name for an axiom. Sometimes the word postulate is chosen over axiom when the statement is somewhat narrow in scope,
+  like maybe it applies only to the real numbers for example.
+/ Conjecture: A statement that people are interested in and think might be true, but at the moment no proof of the statement has
+  been worked out. There are many famous conjectures out there, Goldbach, Collatz, P versus NP, and so on.
+  If you can build a proof for one those, you'll not only change the conjecture into a theorem, but your name will go down in history,
+  and you may even win a million dollars!
+/ Property: A general term for a statement that says something about one or more mathematical objects,
+  and it can be any one of the types of statement that we've just talked about.
+
+So I mentioned the words _theory_ and _proof_ in the previous definitions so I should explain those terms.
+
+A theory in mathematics, or more properly a _mathematical theory_, is essentially a bunch of mathematical objects
+that you or someone else has introduced, combined with a bunch of statements, axioms, theorems, etc., about those objects.
+A mathematical theory is not the same as a theory in the sciences, like physics say,
+where the theory can be overturned at any moment by new, contradictory experimental observations.
+No, the theorems in a mathematical theory are watertight and true for all time, unless there's a mistake in the proof of course.
+
+A mathematical proof is a tree of statements connected together by _inference rules_.
+This tree is sometimes called a _proof tree_ and sometimes a _mathematical argument_
+Axioms and preexisting theorems are placed at the leaves of the tree and the single theorem being proven is placed at the root of the tree.
+The inference rules are like little machines that take in one or more statements and output one single statement.
+If you're building a proof you'll have a whole collection of axioms and theorems to choose from to place at the leaves of your proof tree.
+Provided you apply the rules correctly at each stage you'll have a proof of the theorem at the root of your tree.
+Incidentally, all arguments are technically tree structures, and you will come across the exact same concept if you take a rhetoric
+class or study law.
+
+I won't be covering proofs in detail here because it would just be too much for this (hopefully) short paper,
+but if you're interested in finding out more the books "How to prove it" by Daniel Velleman and "Using Z" (first 10 chapters) by
+Jim Woodcock and Jim Davies are great resources.
 
 
 == Quantifiers <ssec:quantifiers>
