@@ -84,17 +84,18 @@ a significant level of _mathematical maturity_, but it can be challenging to fin
 Taylor's theorem has enormous practical value.
 In fact, it is Taylor's theorem that provides the underlying algorithm that your
 calculator uses to almost instantly compute the values of functions such as sine, cosine, and the exponential function ($e^x$).
-In this paper, I'll present a somewhat informal account of what Taylor's theorem actually is, and why it is useful for calculating the 
-values of functions.
+In this paper, I'll present a somewhat informal account of what Taylor's theorem actually is, and why it's so useful. 
 I've tried to adopt a conversational tone throughout in an attempt to make the ideas as accessible as possible.
-I love feedback, so if you think I've made a mistake or that something could be improved, shoot me an email.
+Also, I love feedback, so if you think I've made a mistake or that something could be improved, shoot me an email.
 On our journey to understanding Taylor's theorem we'll take a look a prerequisite objects such as
 polynomials, power series, Taylor polynomials, and the Taylor series.
 We'll conclude with a look at how Taylor's theorem is used to define the sine function from scratch, mathematically rather than
 geometrically.
-Sometimes people think that Taylor's theorem is mainly about the Taylor series, but in reality the theorem is more about
-approximating functions, particularly transcendental functions, and measuring how good or bad the approximation is over
-a given interval.
+One conceptual mistake people sometimes make about Taylor's theorem is they think it's all about the Taylor series,
+so it may surprise you to learn that there's no Taylor series in Taylor's theorem.
+Sure the theorem is related to the Taylor series and we'll discuss how later in the paper.
+In reality, Taylor's theorem is more about approximating functions, particularly transcendental functions,
+and measuring how good or bad the approximation is over a given interval.
 If you're intrigued by this idea, grab a coffee and read on.
 
 #pagebreak()
@@ -122,7 +123,7 @@ Too much of this can result in endless backtracking where the main topic of the 
 risks not setting the stage sufficiently so that the reader can understand the core ideas with ease.
 
 In this paper, I'll try to strike a balance by briefly laying out some basic mathematical ideas that can be covered in just a page or two,
-without presenting an entire treatise on predicate logic.
+without presenting an entire treatise on predicate logic and the foundations of mathematics.
 
 Also, it's difficult to perfectly sequence concepts pedagogically, so you may encounter a term that has not yet been fully discussed.
 For that reason, you may want to read each section twice so that all the concepts are fully defined and fresh on your second reading.
@@ -176,6 +177,9 @@ Let's say you want to introduce some special integer, call it $n$, that you want
 The notation to do that is like this:
 
 $ n:ZZ; $
+
+The declaration tells you two things: the name of the object, $n$ in this case, and its type, $ZZ$ here.
+You are free to use any symbol for the name of an object, even a smiley face if you like.
 
 If you want to introduce a real function, say $f$, here's how you would do that:
 
@@ -332,7 +336,7 @@ Let's take a look at each one:
 
 / Theorem: A statement that has a correct _proof_ associated with it that verifies that it's true.
   A theorem is an important statement in mathematics that people are interested in.
-  Don't confuse the word _theorem_ with _theory_. The are different and I'll explain theory below.
+  Try not to confuse the word _theorem_ with _theory_. The are different and I'll explain _theory_ below.
 / Lemma: Just like a theorem, a lemma has a correct proof associated with it, but it's not interesting in its own right.
   It's more a means to an end that is used in a supporting role to prove theorems.
 / Axiom: A statement that is true just because you, or someone, says it's true.
@@ -351,26 +355,27 @@ Let's take a look at each one:
 / Property: A general term for a statement that says something about one or more mathematical objects,
   and it can be any one of the types of statement that we've just talked about.
 
-So I mentioned the words _theory_ and _proof_ in the previous definitions so I should explain those terms.
+I just mentioned the words _theory_ and _proof_ in the previous definitions, so I should explain what those terms mean.
 
 A theory in mathematics, or more properly a _mathematical theory_, is essentially a bunch of mathematical objects
-that you or someone else has introduced, combined with a bunch of statements, axioms, theorems, etc., about those objects.
-A mathematical theory is not the same as a theory in the sciences, like physics say,
+that you or someone else has introduced by declaring them,
+combined with a bunch of properties, axioms, theorems, etc., about those objects.
+A mathematical theory is not the same as a theory in the physical sciences, like physics say,
 where the theory can be overturned at any moment by new, contradictory experimental observations.
-No, the theorems in a mathematical theory are watertight and true for all time, unless there's a mistake in the proof of course.
+No, the theorems in a mathematical theory are watertight and true for all time, provided there's no mistakes in the proofs of course.
 
-A mathematical proof is a tree of statements connected together by _inference rules_.
-This tree is sometimes called a _proof tree_ and sometimes a _mathematical argument_
-Axioms and preexisting theorems are placed at the leaves of the tree and the single theorem being proven is placed at the root of the tree.
+A mathematical proof is a tree of mathematical statements connected together by _inference rules_.
+This tree is sometimes called a _proof tree_ and sometimes a _mathematical argument_.
+Axioms and preexisting theorems are placed at the leaves of the tree and the single theorem being proved is placed at the root of the tree.
 The inference rules are like little machines that take in one or more statements and output one single statement.
 If you're building a proof you'll have a whole collection of axioms and theorems to choose from to place at the leaves of your proof tree.
 Provided you apply the rules correctly at each stage you'll have a proof of the theorem at the root of your tree.
-Incidentally, all arguments are technically tree structures, and you will come across the exact same concept if you take a rhetoric
+By the way, all arguments are technically tree structures, and you will come across the exact same concept if you take a rhetoric
 class or study law.
 
 I won't be covering proofs in detail here because it would just be too much for this (hopefully) short paper,
-but if you're interested in finding out more the books "How to prove it" by Daniel Velleman and "Using Z" (first 10 chapters) by
-Jim Woodcock and Jim Davies are great resources.
+but if you're interested in finding out more, the books "How to prove it" by Daniel Velleman @velleman1994prove
+and "Using Z" (first 10 chapters) by Jim Woodcock and Jim Davies @usingz are fantastic resources.
 
 
 == Quantifiers <ssec:quantifiers>
@@ -392,7 +397,7 @@ are variables. The full story involves quantifiers.
 You may be surprised to learn that just like objects, all mathematical variables, which are sometimes called _indeterminates_ or _unknowns_,
 must introduced or _declared_ prior to their use and that this declaration is done via quantifiers.
 
-There are only two quantifiers, the universal quantifier, represented by the symbol $forall$,
+The good news is that #underline[there are only two quantifiers], the universal quantifier, represented by the symbol $forall$,
 and the existential quantifier, represented by the symbol $exists$.
 Quantifiers tell you which letters, or possibly words or symbols, are being used as variables in a given mathematical statement,
 and very importantly they tell you the _type_ of the variable, that is the type of number or object that the variable can contain.
@@ -2247,3 +2252,8 @@ You can probably tell by the complete lack of polish.
 However, I did use AI, including ChatGPT and Gemini, to check or lookup various mathematical formulas and historical facts.
 I mean who wouldn't -- it's just so convenient.
 I also used AI to help with typesetting tasks in Typst, such as formatting this section.
+
+#pagebreak()
+
+// Place this where you want the bibliography rendered
+#bibliography("main.bib")
