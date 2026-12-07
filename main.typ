@@ -364,16 +364,19 @@ A mathematical theory is not the same as a theory in the physical sciences, like
 where the theory can be overturned at any moment by new, contradictory experimental observations.
 No, the theorems in a mathematical theory are watertight and true for all time, provided there's no mistakes in the proofs of course.
 
-A mathematical proof is a tree of mathematical statements connected together by _inference rules_.
+A mathematical proof is a tree of mathematical statements glued together by _inference rules_.
 This tree is sometimes called a _proof tree_ and sometimes a _mathematical argument_.
-Axioms and preexisting theorems are placed at the leaves of the tree and the single theorem being proved is placed at the root of the tree.
-The inference rules are like little machines that take in one or more statements and output one single statement.
+Axioms and preexisting theorems are placed at the leaves of the tree and the single theorem being proved is placed at the root.
+The inference rules are like little connectors that attach one or more _input_ statements to a single output statement.
 If you're building a proof you'll have a whole collection of axioms and theorems to choose from to place at the leaves of your proof tree.
 Provided you apply the rules correctly at each stage you'll have a proof of the theorem at the root of your tree.
 By the way, all arguments are technically tree structures, and you will come across the exact same concept if you take a rhetoric
 class or study law.
+If you're looking at a traditional proof in a mathematics textbook,
+the proof will be written in that stylized, mathematical language that we mentioned previously,
+so the tree structure won't necessarily be apparent, but you can rest assured it's there, buried in the technical language of the argument.
 
-I won't be covering proofs in detail here because it would just be too much for this (hopefully) short paper,
+I won't be covering proofs in detail here because it would just be too much for this (hopefully) short-ish paper,
 but if you're interested in finding out more, the books "How to prove it" by Daniel Velleman @velleman1994prove
 and "Using Z" (first 10 chapters) by Jim Woodcock and Jim Davies @usingz are fantastic resources.
 
@@ -384,30 +387,31 @@ Before we look at the objects that are directly related to Taylor's theorem, let
 mathematical machinery that you've (probably) never heard of, _quantifiers_.
 
 Maybe at some point during your mathematical education you asked how do I know which letters in an expression or an equation
-represent variables and which represent constants?
-For example, in the general quadratic $a x^2 + b x + c = 0$ we know that $x$ represents the variable
+represent variables and which ones represent constants?
+For example, in the general quadratic $a x^2 + b x + c = 0$, we know that $x$ represents the variable
 while $a$, $b$, and $c$ represent constants.
-But how do we know that?
+But _how_ do we know that?
 
 I'll bet you were told that it is _customary_, or a _convention_, to choose letters
-from the end of the alphabet as variables and letters from the beginning of the alphabet as constants, and that's how you know.
-While it is true that there is a convention, it is not strictly the case that the convention tells us which letter, or symbols
-are variables. The full story involves quantifiers.
+from the end of the alphabet for the variables and letters from the beginning of the alphabet for the constants, and that's how you know.
+While it's true that there is a convention, that's not quite the whole story.
+The full story involves quantifiers.
 
 You may be surprised to learn that just like objects, all mathematical variables, which are sometimes called _indeterminates_ or _unknowns_,
-must introduced or _declared_ prior to their use and that this declaration is done via quantifiers.
+must introduced or _declared_ prior to use. That declaration is done with quantifiers.
 
 The good news is that #underline[there are only two quantifiers], the universal quantifier, represented by the symbol $forall$,
 and the existential quantifier, represented by the symbol $exists$.
-Quantifiers tell you which letters, or possibly words or symbols, are being used as variables in a given mathematical statement,
-and very importantly they tell you the _type_ of the variable, that is the type of number or object that the variable can contain.
-Also, quantifiers tell you the role of the variable as it relates to the truth of the statement.
-The universal quantifier tells you that the statement must be true for all values of the variable.
-The existential quantifier tells you that the statement must be true for at least one value of the variable.
+Quantifiers tell you which letters, or possibly which words or symbols, are being used as the variables in a given mathematical statement,
+and very importantly they tell you the _type_ of each variable, that is the type of number or object that the variable can contain.
+Also, quantifiers tell you the role of each variable as it relates to the truth of the statement.
+The universal quantifier tells you that the statement must be true for all values of a variable.
+The existential quantifier tells you that the statement must be true for at least one value of a variable.
 If the quantified statement does not meet these conditions then the statement is false.
 
 We use the universal quantifier to write statements that are true for all values of the variable.
-These kinds of statements are known as _identities_. Here are a couple of identities:
+The equations in these statements are known as _identities_.
+Here are a couple of quantified identities:
 
 $ forall x:RR {x+x=2x} $
 $ forall theta:RR {sin^2 theta + cos^2 theta = 1} $
@@ -415,20 +419,21 @@ $ forall theta:RR {sin^2 theta + cos^2 theta = 1} $
 In the first one, the $forall$ symbol is followed by a declaration of the $x$ variable and we're saying that the statement inside the curly
 braces must be true for all values of the variable in order for the whole quantified statement to be true.
 
-In the second, one the $forall$ symbol is followed by a declaration of the $theta$ (greek letter theta) variable and again
+In the second one, the $forall$ symbol is followed by a declaration of the $theta$ (greek letter theta) variable and again
 we're saying that the statement inside the curly braces must be true for all values of the variable
 in order for the whole quantified statement to be true.
 
 We use the existential quantifier to write statements that are true for one or more values of the variable.
-These kinds of statements are known as _conditional statements_. Here are a couple of conditional statements:
+The equations in these statements are known as _conditional equations_.
+Here are a couple of quantified conditional equations:
 
 $ exists x:RR {x+5 = 9} $
 $ exists x:RR {x^2 + 3 x + 2 = 0} $
 
 Again, we have the declaration of the $x$ variable immediately following the $exists$ symbol.
-The first statement is true only if $x$ is equal to 4.
-The second statement is true only if $x$ is equal to -1 or -2.
-Thus, in each case the truth of the statement is _conditional_ on which value we assign to the variable.
+The first statement is true because when $x$ is equal to 4 the inner equation becomes true.
+The second statement is true because when $x$ is equal to -1 or -2 the inner equation becomes true.
+Thus, in each case the truth of the statement is _conditional_ on which value is assigned to the variable.
 
 In some sense, the existential quantifier can be viewed as an invitation, or an instruction, to solve for the variable,
 that is, to discover which values that when assigned to the variable make the statement in curly braces true.
@@ -437,6 +442,41 @@ I should mention that a mathematical statement that is never true regardless of 
 a _contradiction_. The statement is always false. Here's an example:
 
 $ exists x:RR {x+1 = x} $
+
+If you know a bit of coding, there's a nice analogy to quantifiers that you can implement as loops in your favorite language.
+For the universal quantifier, write a loop that checks that a statement is true for every iteration of the loop and if it is,
+return true.
+Here's an example for the statement $forall n:NN {n+n=2n}$ written in Java:
+
+```java
+// Universal quantification.
+for (int n = 0; n < 1000, n++)
+{
+    if (n+n == 2*n)
+        continue;
+    return false;
+}
+return true;
+```
+
+For the existential quantifier, write a loop that checks that a statement is true for at least one iteration of the loop and if it is,
+return true.
+Here's an example for the statement $exists n:NN {n+5=9}$ written in Java:
+
+```java
+// Existential quantification.
+for (int n = 0; n < 1000, n++)
+{
+    if (n+5 == 9)
+        return true;
+}
+return false;
+```
+
+I've used natural numbers here because it's impossible to enumerate all of the real numbers in a computer program.
+As a professor once told me, you cannot carry this analogy too far.
+The reason is we imagine that quantifiers test infinite values simultaneously,
+whereas a computer program can only test finite values sequentially.
 
 Ok, with the discussion of mathematical fundamentals out of the way, let's move on to the main topic of this paper.
 
