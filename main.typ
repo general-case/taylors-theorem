@@ -336,7 +336,7 @@ Let's take a look at each one:
 
 / Theorem: A statement that has a correct _proof_ associated with it that verifies that it's true.
   A theorem is an important statement in mathematics that people are interested in.
-  Try not to confuse the word _theorem_ with _theory_. The are different and I'll explain _theory_ below.
+  Try not to confuse the word _theorem_ with _theory_. They are different and I'll explain what a theory is shortly.
 / Lemma: Just like a theorem, a lemma has a correct proof associated with it, but it's not interesting in its own right.
   It's more a means to an end that is used in a supporting role to prove theorems.
 / Axiom: A statement that is true just because you, or someone, says it's true.
@@ -348,6 +348,7 @@ Let's take a look at each one:
   Otherwise, your whole theory would be inconsistent.
 / Postulate: Just a fancy name for an axiom. Sometimes the word postulate is chosen over axiom when the statement is somewhat narrow in scope,
   like maybe it applies only to the real numbers for example.
+  Michael Spivak has his 13 postulates of the real numbers in his wonderful book "Calculus" @spivak1967calculus.
 / Conjecture: A statement that people are interested in and think might be true, but at the moment no proof of the statement has
   been worked out. There are many famous conjectures out there, Goldbach, Collatz, P versus NP, and so on.
   If you can build a proof for one those, you'll not only change the conjecture into a theorem, but your name will go down in history,
@@ -362,7 +363,7 @@ that you or someone else has introduced by declaring them,
 combined with a bunch of properties, axioms, theorems, etc., about those objects.
 A mathematical theory is not the same as a theory in the physical sciences, like physics say,
 where the theory can be overturned at any moment by new, contradictory experimental observations.
-No, the theorems in a mathematical theory are watertight and true for all time, provided there's no mistakes in the proofs of course.
+No, the theorems in a mathematical theory are watertight and true for all time, provided there are no mistakes in the proofs of course.
 
 A mathematical proof is a tree of mathematical statements glued together by _inference rules_.
 This tree is sometimes called a _proof tree_ and sometimes a _mathematical argument_.
@@ -379,6 +380,10 @@ so the tree structure won't necessarily be apparent, but you can rest assured it
 I won't be covering proofs in detail here because it would just be too much for this (hopefully) short-ish paper,
 but if you're interested in finding out more, the books "How to prove it" by Daniel Velleman @velleman1994prove
 and "Using Z" (first 10 chapters) by Jim Woodcock and Jim Davies @usingz are fantastic resources.
+To be honest, most people working in technical disciplines like the sciences or engineering never actually build mathematical proofs.
+They leave the proof writing to the mathematicians (or AI).
+Instead, they pull an existing proof _off the shelf_ and use it, kind of like you would for a recipe for say oatmeal raisin cookies.
+That's what we'll be doing in this paper.
 
 
 == Quantifiers <ssec:quantifiers>
@@ -386,10 +391,10 @@ and "Using Z" (first 10 chapters) by Jim Woodcock and Jim Davies @usingz are fan
 Before we look at the objects that are directly related to Taylor's theorem, let's briefly talk about the most important piece of
 mathematical machinery that you've (probably) never heard of, _quantifiers_.
 
-Maybe at some point during your mathematical education you asked how do I know which letters in an expression or an equation
+Maybe at some point during your mathematical education you asked how do I know which letters in an an equation
 represent variables and which ones represent constants?
-For example, in the general quadratic $a x^2 + b x + c = 0$, we know that $x$ represents the variable
-while $a$, $b$, and $c$ represent constants.
+For example, in the general quadratic $a x^2 + b x + c = 0$, we're told that $x$ is the variable
+whereas $a$, $b$, and $c$ stand for constants.
 But _how_ do we know that?
 
 I'll bet you were told that it is _customary_, or a _convention_, to choose letters
@@ -405,8 +410,8 @@ and the existential quantifier, represented by the symbol $exists$.
 Quantifiers tell you which letters, or possibly which words or symbols, are being used as the variables in a given mathematical statement,
 and very importantly they tell you the _type_ of each variable, that is the type of number or object that the variable can contain.
 Also, quantifiers tell you the role of each variable as it relates to the truth of the statement.
-The universal quantifier tells you that the statement must be true for all values of a variable.
-The existential quantifier tells you that the statement must be true for at least one value of a variable.
+The universal quantifier tells you that the statement must be true for #underline[all] values of a variable.
+The existential quantifier tells you that the statement must be true for #underline[at least one] value of a variable.
 If the quantified statement does not meet these conditions then the statement is false.
 
 We use the universal quantifier to write statements that are true for all values of the variable.
@@ -417,10 +422,10 @@ $ forall x:RR {x+x=2x} $
 $ forall theta:RR {sin^2 theta + cos^2 theta = 1} $
 
 In the first one, the $forall$ symbol is followed by a declaration of the $x$ variable and we're saying that the statement inside the curly
-braces must be true for all values of the variable in order for the whole quantified statement to be true.
+braces must be true for all values of the $x$ in order for the whole quantified statement to be true.
 
 In the second one, the $forall$ symbol is followed by a declaration of the $theta$ (greek letter theta) variable and again
-we're saying that the statement inside the curly braces must be true for all values of the variable
+we're saying that the statement inside the curly braces must be true for all values of the $theta$
 in order for the whole quantified statement to be true.
 
 We use the existential quantifier to write statements that are true for one or more values of the variable.
@@ -443,9 +448,13 @@ a _contradiction_. The statement is always false. Here's an example:
 
 $ exists x:RR {x+1 = x} $
 
+No matter what value you assign to $x$, the equation inside the curly braces is never going to be true.
+
 If you know a bit of coding, there's a nice analogy to quantifiers that you can implement as loops in your favorite language.
 For the universal quantifier, write a loop that checks that a statement is true for every iteration of the loop and if it is,
 return true.
+
+#pagebreak()
 Here's an example for the statement $forall n:NN {n+n=2n}$ written in Java:
 
 ```java
@@ -475,8 +484,20 @@ return false;
 
 I've used natural numbers here because it's impossible to enumerate all of the real numbers in a computer program.
 As a professor once told me, you cannot carry this analogy too far.
-The reason is we imagine that quantifiers test infinite values simultaneously,
+The reason is quantifiers are abstract logical operators that we imagine can test infinite values simultaneously,
 whereas a computer program can only test finite values sequentially.
+
+Unfortunately, you'll rarely see quantifiers written in mathematical textbooks until you get to higher level topics like _real analysis_.
+When you see an equation, usually the quantifier is left implicit.
+Personally, I think this does a disservice to the student for a couple of reasons.
+First, the quantifier tells you explicitly which symbols are variables and their types.
+I mean how do you know $x$ is a real number? The usual answer given is _it's assumed from the context_.
+Second, the quantifier tells you what to do with the equation.
+Should you use it as an identity or are you supposed to solve it?
+To be fair, some texts use the triple equals sign like this $sin^2 theta + cos^2 theta equiv 1$ to indicate that an equation is an identity.
+However, I still think that universal quantification should be explained first.
+I know this issue caused a lot of confusion for me during my school years.
+Well, that's the end of my rant. Sorry!
 
 Ok, with the discussion of mathematical fundamentals out of the way, let's move on to the main topic of this paper.
 
