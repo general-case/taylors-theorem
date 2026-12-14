@@ -119,8 +119,8 @@ Also, you should know a little bit about sets, subsets, and power sets, at least
 First-year college mathematics or highschool AP calculus should be more than enough preparation.
 
 When writing an _accessible_ paper on a topic it's hard to know how far back to go explaining the basic principles.
-Too much of this can result in endless backtracking where the main topic of the paper becomes lost in a sea of basic ideas, but too little
-risks not setting the stage sufficiently so that the reader can understand the core ideas with ease.
+Too much of this can result in endless backtracking causing the main topic of the paper to become lost in a sea of basic ideas,
+but too little risks not setting the stage sufficiently to allow the reader to understand the core ideas with ease.
 
 In this paper, I'll try to strike a balance by briefly laying out some basic mathematical ideas that can be covered in just a page or two,
 without presenting an entire treatise on predicate logic and the foundations of mathematics.
@@ -142,7 +142,7 @@ They express ideas that you can _take to the bank_; that you can always count on
 Also, you should know that mathematics is mostly written in an informal but highly stylized language,
 but for each piece of informal language there is a formal counterpart that sometimes looks a bit like computer code
 (especially the way I write it).
-I'll introduce the formal notation first because it is more precise and can actually be easier to understand.
+I'll introduce the formal notation first because it is more precise and is often easier to follow.
 
 By the way, we should talk about that word "formal", and another word "rigor". These come up in mathematical texts all the time.
 When I was learning math as a teenager (a long time ago), I imagined that the phrase "formal mathematics" meant that you were supposed to 
@@ -199,7 +199,7 @@ The symbol(s) to the right of the colon are the _type_ of the object being decla
 The whole declaration statement is terminated by a semicolon.
 
 Now in most mathematical textbooks you won't see declarations written in such a formal, almost code like way.
-Instead, the objects will be introduced using that stylized mathematical language that we talked about earlier.
+Instead, the objects will be introduced using that stylized mathematical language I mentioned earlier.
 For our three objects, the declarations would be written something like: "let $n$ be an integer", "let $f$ be a real function",
 and "let $S$ be a set of integers".
 
@@ -213,14 +213,17 @@ Here are our declarations as they might appear in the C programming language.
 // Let n be an integer.
 int n;
 
-// Approximate a real function.
+// Let f be a real function.
+// Floating point numbers in any programming language approximate
+// the real numbers.
 float f(float x)
 {
     return x*x;
 }
 
-// Approximate a set of integers.
-// Note: this would need more to make it work like an actual mathematical set.
+// Let S be a set of integers.
+// Note: this is an array so we'd need more code to make it work like an
+// actual mathematical set.
 int S[] = {-3,-2,-1,0,1,2,3}
 
 ```
@@ -242,14 +245,14 @@ In programming we don't get paradoxes; we get bugs.
 In fact, arguably the second most important milestone in computer science, after Turing's seminal 1936 paper,
 was the introduction of types into programming languages (starting with the typed lambda calculus).
 A famous and very expensive bug due to a type mismatch occurred in NASA's Mars Climate Orbiter, which burned up in the Martian
-atmosphere after the software calculated the wrong orbit trajectory
-because one component used metric units while another used imperial units.
+atmosphere after the software calculated the wrong orbital trajectory
+because one component of the software used metric units while another used imperial units.
 
 Ok, so we have introduced the names of the objects we want to talk about, but where do these objects live exactly?
 Do they even really exist?
 Well, some suggest that they might exist in realm called the _Platonic Universe_, a place where perfect abstract forms exist.
 I don't know if I'd go that far,
-but the objects do of course exist in your imagination and the shared imaginations of several people studying the same topic in math.
+but the objects do of course exist in your imagination and the shared imaginations of several people studying the same topic in mathematics.
 Also, if you're modelling mathematical objects inside a computer program, then they exist in the computer's memory,
 on the stack or somewhere in the heap.
 In some sense, mathematical objects exist in the same way that talking lions or unicorns exist in a fantasy novel.
@@ -259,11 +262,33 @@ There are #underline[only two kinds of basic mathematical objects], sets and fun
 The myriad of other mathematical objects are built out of just these two kinds of basic object.
 This situation is kind of like if you ordered a box of toy construction blocks, say Lego, from Amazon.
 The box arrives and the pictures on the outside show all of the things you can build, spaceships, planes, cars, and so on,
-but when you open the box you find that there are only two kinds of brick inside. What? You are confused.
+but when you open the box you find that there are only two kinds of block inside. What? You are confused.
 But as you start to play with the blocks, you find that you can indeed build all of those things from just the basic blocks in the set.
 Cool! That's how mathematics works. You can build everything from sets and functions.
 
-But if sets are collections of things what about the elements of a set?
+Sets are collections of things of the same type.
+Functions are like machines that take in one or more objects, each of a specific type, and spit out a single object of some type.
+For example, a function could take in a real number and spit out another real number.
+You'll often see functions written something like this: $f(x) = x^2$.
+In this example, the _machine_ takes in a number we're labeling $x$, squares it, and returns the square of the input.
+Another way to think about functions is like a _mapping_ or _correspondence_ from one or more objects to another object.
+In the previous example, every number is mapped to its square.
+The process of _feeding_ an object to a function and getting back a result is called _applying_ the function in mathematics.
+In computer science, the same process is called _calling_ the function.
+The object that gets fed into the function is called the _argument_.
+The notation, for example, $f(2)$ means apply the function $f$ to the argument 2, and the result is of course 4.
+A function can take several arguments. For example, $g(x,y) = (x+y)^2$ takes two arguments and we can apply it like this:
+$g(2,3) = 25$.
+
+If you feed in a particular object to a function more than once it will always give you back the same output object every time.
+In the $x^2$ example, if I feed in 2 I'll #underline[always] get back 4 and never some random result like 16.
+For this reason, I like to think of functions as capturing the idea of _determinism_.
+For a given input, a function will deterministically give you the same result every time.
+If you're wondering how we deal with _non-determinism_, i.e. randomness, in mathematics, well, we use functions
+called _probability distributions_ to describe the range and frequency of random events.
+In a way, we use _deterministic objects_ to model _indeterminism_. That's pretty wild!
+
+But if a set is a collection of things what about the elements inside the a set?
 Aren't they some kind of atomic object with no internal structure?
 Well yes and no. Some accounts of mathematics include a third kind of basic object called a _urelement_ that is indeed an atomic
 object with no internal structure. However, if you think about it, you could use either a function or a set as a urelement as long
@@ -278,11 +303,12 @@ In everyday English, there are three kinds of sentences:
 
 - Interrogative which ask a question
 - Imperative which give an instruction or a command
-- Declarative which simply asserts something is true
+- Declarative which simply assert something is true
 
 That last one, the _declarative sentence_, has a parallel in mathematics called the _mathematical statement_.
-In English, declarative sentences can be either true or false. For example, I can say that "the sky is blue", but you can look up and perhaps
-see that the sky is in fact grey. Similarly, a mathematical statement is either true or false.
+In English, declarative sentences can be either true or false.
+For example, I can say that "the sky is blue", but you can look up and perhaps see that the sky is in fact grey.
+Similarly, a mathematical statement is either true or false.
 For example, $2+2=4$ is true but $2+2=5$ is false. And just like declarative sentences,
 it's up to you to decide whether a given mathematical statement is true or false.
 In fact, mathematics is unconcerned with the truth or falsity of statements - it only cares about relationships between the statements.
@@ -511,6 +537,30 @@ what it is and how it works.
 I should mention up front that all of the objects we're about to discuss come in _multivariate_ versions,
 but here we'll restrict our attention to the single variable (_univariate_) versions because
 that's all we'll need to define the superstars of the function world -- sine, cosine, and exponential ($e^x$) -- in terms of Taylor series.
+Univariate and multivariate are just fancy names that describe how many arguments a function takes.
+Univariate functions accept one argument, whereas multivariate functions accept more than one argument.
+Oh and in case you were wondering, yes, multivariate calculus deals with multivariate functions.
+
+
+== Sequences and series
+
+I'll briefly talk about these objects simply because as a young student I myself used to get them confused all the time.
+I thought a series was a sequence of things, like a TV series. Go figure.
+
+Anyway, it turns out the word _series_ is a technical term in mathematics that means a _sum_ of things.
+Let's clear up the terminology now.
+
+A _sequence_ is just a list of mathematical objects, numbers, functions, n-tuples, or whatever.
+In technical language, a sequence is a function from the natural numbers to some type of object.
+For example, a sequence of real numbers could be defined as $a:NN->RR$, and a sequence of real functions could be defined as $a:NN->(RR->RR)$.
+Most of the time when the term _sequence_ is used alone, it refers to an _infinite sequence_, but you can have finite sequences.
+Your grocery list, for example, is a finite sequence of strings.
+The standard notation for an infinite sequence is something like ${a_n}$ or sometimes $(a_n)$.
+The objects contained in a sequence are usually called _terms_ and you can refer to them using subscript notation like $a_0, a_1, dots$,
+and so on. Also, because every sequence is a function you can use function application notation to refer to the terms
+$a(0), a(1), dots$, and so on.
+
+A _series_ is the sum of a sequence of objects and when used on its own, series usually means an infinite sum.
 
 
 == Polynomial functions <ssec:polynomial_functions>
