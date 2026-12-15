@@ -544,24 +544,51 @@ Oh and in case you were wondering, yes, multivariate calculus deals with multiva
 
 == Sequences and series
 
-I'll briefly talk about these objects simply because as a young student I myself used to get them confused all the time.
+I'll briefly talk about these objects simply because as a young student, I myself used to get them confused all the time.
 I thought a series was a sequence of things, like a TV series. Go figure.
 
 Anyway, it turns out the word _series_ is a technical term in mathematics that means a _sum_ of things.
 Let's clear up the terminology now.
 
-A _sequence_ is just a list of mathematical objects, numbers, functions, n-tuples, or whatever.
+A _sequence_ is just a list of mathematical objects such as numbers, functions, n-tuples, or whatever.
 In technical language, a sequence is a function from the natural numbers to some type of object.
 For example, a sequence of real numbers could be defined as $a:NN->RR$, and a sequence of real functions could be defined as $a:NN->(RR->RR)$.
 Most of the time when the term _sequence_ is used alone, it refers to an _infinite sequence_, but you can have finite sequences.
 Your grocery list, for example, is a finite sequence of strings.
 The standard notation for an infinite sequence is something like ${a_n}$ or sometimes $(a_n)$.
-The objects contained in a sequence are usually called _terms_ and you can refer to them using subscript notation like $a_0, a_1, dots$,
-and so on. Also, because every sequence is a function you can use function application notation to refer to the terms
+The objects contained in a sequence are called _terms_, and you can refer to them using subscript notation like this:
+$a_0, a_1, dots$, and so on.
+Also, because every sequence is in fact a function you can use function application notation to refer to the terms like this:
 $a(0), a(1), dots$, and so on.
 
-A _series_ is the sum of a sequence of objects and when used on its own, series usually means an infinite sum.
+A _series_ is the sum of a sequence of objects and when used on its own, series usually means an infinite sum,
+but you may come across the term _finite series_ as well.
+There are a couple of notations for series.
+The first one uses an ellipsis like this:
 
+$
+& 1 + 2 + 3 + dots.c      && #h(1em) #`// Infinite series.` \
+& 1 + 2 + 3 + dots.c + 10 && #h(1em) #`// Finite series.` \
+$
+
+The second one uses the Greek letter capital sigma like this:
+
+$
+& sum_(n=0)^oo n && #h(1em) #`// Infinite series.` \
+& sum_(n=0)^10 n && #h(1em) #`// Finite series.` \
+$
+
+I'll point out that my infinite sum above was chosen to illustrate the two notations as simply as possible,
+but in fact it blows up to infinity.
+
+Here's an example of an infinite sum that actually equals a value, 2 in this case:
+
+$
+& sum_(n=0)^oo 1/2^n = 2 && #h(1em) #`// Infinite series. Sum of powers of 1/2.` \
+$
+
+Lastly, I'll quickly mention that if the series happens to be a sum of functions, as opposed to numbers, then the whole sum is itself a function.
+Hopefully that's kind of obvious. There are plenty of examples of series of functions coming up.
 
 == Polynomial functions <ssec:polynomial_functions>
 
