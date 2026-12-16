@@ -562,7 +562,9 @@ Also, because every sequence is in fact a function you can use function applicat
 $a(0), a(1), dots$, and so on.
 
 A _series_ is the sum of a sequence of objects and when used on its own, series usually means an infinite sum,
-but you may come across the term _finite series_ as well.
+but you may come across the terms _finite series_ or _partial sum_ as well, both of which refer to the sum of a finite sequence.
+The word _term_ is used again here to refer to each object being added in series.
+
 There are a couple of notations for series.
 The first one uses an ellipsis like this:
 
@@ -578,17 +580,45 @@ $
 & sum_(n=0)^10 n && #h(1em) #`// Finite series.` \
 $
 
-I'll point out that my infinite sum above was chosen to illustrate the two notations as simply as possible,
-but in fact it blows up to infinity.
+Here, $n$ is the index variable. It starts at zero and increases by one until the limit, the number on top, is reached.
+Usually, the expression after the sigma contains $n$; that is, it's a _function_ of $n$.
+By the way, you can choose any name you want for the index variable; $n$, $i$, $j$, and $k$ are popular choices.
+If you're wondering how it can be that sigma introduces a variable when we previously said that all mathematical variables
+are introduced by quantifiers, you have a point.
+It turns out that the sigma notation is syntactic sugar for a complicated expression built with quantifiers,
+so quantifiers are still there behind the scenes.
 
-Here's an example of an infinite sum that actually equals a value, 2 in this case:
+I'll point out that my infinite sum above was chosen to illustrate the two notations as simply as possible,
+but it's kind of useless because it just blows up to infinity.
+
+Here's an example of an infinite sum that doesn't blow up and that actually equals a value, 2 in this case:
 
 $
 & sum_(n=0)^oo 1/2^n = 2 && #h(1em) #`// Infinite series. Sum of powers of 1/2.` \
 $
 
-Lastly, I'll quickly mention that if the series happens to be a sum of functions, as opposed to numbers, then the whole sum is itself a function.
-Hopefully that's kind of obvious. There are plenty of examples of series of functions coming up.
+When an infinite sum equals a value, instead of blowing up, we say it _converges_ or that it is _convergent_.
+
+Now the first notation is simple, but has the disadvantage that it's left to you to figure out the pattern of the terms.
+Here's an example of what I mean:
+
+$
+1 + 1/9 + 1/25 + 1/49 + dots.c
+$
+
+On first looking at this series, you may find yourself scratching your head trying to work out what the pattern is,
+but if I re-write it in sigma notation all becomes clear instantly:
+
+$
+& sum_(n=0)^oo 1/(2n+1)^2 && #h(1em) #`// Sum of odd square reciprocals.` \
+$
+
+Odd numbers can be represented as $2n+1$,
+so this series is just the sum of all unit fractions in which the denominator is the square of an odd number
+
+Lastly, I'll quickly mention that if the series happens to be a sum of functions, as opposed to numbers,
+then the whole series is itself a function.
+Hopefully, that's kind of obvious. There are plenty of examples of series of functions coming up.
 
 == Polynomial functions <ssec:polynomial_functions>
 
