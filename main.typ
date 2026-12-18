@@ -1129,7 +1129,7 @@ At the end we'll do a simplification that will give us a more practical version 
 
 == The basics <ssec:basics>
 
-If you try to approximate one function, say $f$ with another function, say $g$, in most cases we're going to have a little something left over,
+If you try to approximate one function, say $f$ with another function, say $g$, in most cases you're going to have a little something left over,
 a difference, which you can represent with yet another function, say $d$.
 This is the nature of approximation. You don't always get an exact match.
 You may get something close, but there's usually going to be a difference.
@@ -1158,10 +1158,10 @@ And what is the algebraic approximation that we use? Well, of course it's the Ta
 Taylor's theorem says that we can approximate a function $f$ with a Taylor polynomial and we will have a difference,
 which in the context of Taylor's theorem is called the _remainder_, or sometimes, the _error_.
 Let's rework our previous statement, but this time we'll replace $g$ the Taylor polynomial and $d$ with the remainder function.
-Because both the Taylor polynomial and the remainder function have a degree $n$, we'll need to include a quantifier for all of those.
-Also, there's a center $c$ that we'll just assume is some constant defined somewhere.
+Because both the Taylor polynomial and the remainder function have a degree $n$, we'll need to include a quantifier for all of those degrees.
+Also, there's a center $c$ that for now we'll just assume is some constant defined somewhere.
 In fact, the center is quite often zero.
-With those changes our reworked statement looks like this:
+With those changes, our reworked statement looks like this:
 
 $
 forall n:NN{forall x:RR{f(x) = T_(n,c)(x) + R_(n,c)(x)}}
@@ -1200,7 +1200,7 @@ This is because when evaluated at $c$, the Taylor polynomial equals $f(c)$, by d
 Taylor's theorem is concerned with what happens _around_ the center but not what happens exactly at the center.
 
 Recall we said that the Taylor polynomial is just a polynomial function,
-which we know from experience should be easy to compute provided we have the coefficients. More on the coefficients later.
+which we know from experience should be easy to compute provided we have the coefficients. More on those coefficients later.
 So our latest statement says we can approximate a function $f$ by computing the value of the Taylor polynomial of some degree $n$
 at $x$ and we will have a remainder. The remainder measures how inaccurate our approximation is.
 The bigger the remainder the worse of an approximation we have.
@@ -1257,14 +1257,14 @@ like this $c < z < x and x < a$ which is definitely not what we meant to say.
 You know what though; that's a real mess.
 I mean who cares whether $x$ happens to be greater than or less than $c$? We just want $z$ to be _in between_ $c$ and $x$.
 Why don't we clean it up a bit before moving on.
-Let's unilaterally declare some new, convenient notation for intervals where we don't know, don't care what order the end-points are in.
-We'll say $((c,x))$ is the _open_ interval between $c$ and $x$ without regard to the order of $c$ and $x$.
-We'll also say $[[c,x]]$ is the _closed_ interval between $c$ and $x$ without regard to the order of $c$ and $x$.
-So the double parens and double square brackets denote the _unordered_ versions of open and closed intervals.
+Let's unilaterally declare some new, convenient notation for intervals where we don't know, or don't care what order the end-points are in.
+We'll say $(c|x)$ is the _open_ interval between $c$ and $x$ without regard to the order of $c$ and $x$.
+We'll also say $[c|x]$ is the _closed_ interval between $c$ and $x$ without regard to the order of $c$ and $x$.
+So the vertical bar inside parens and square brackets denotes the _unordered_ versions of the open and closed intervals.
 Now we can rewrite the previous statement about $z$ like this:
 
 $
-z in ((c,x))
+z in (c|x)
 $
 
 OK, it's time for yet another rework.
@@ -1275,7 +1275,7 @@ nested inside of one another, kind of like those Russian matryoshka dolls.
 If you've done some coding, this new layout should look pretty familiar. It looks a little bit like nested loops. \
 Here's the new statement:
 
-#mono-math(<prop:theorem_basic>)[
+#mono-math(<thm:basic>)[
 $
 & forall n:NN \
 & { \
@@ -1284,7 +1284,7 @@ $
 & #h(4em) x in I and x != c => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
-& #h(6em) z in ((c,x)) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
+& #h(6em) z in (c|x) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
 & #h(4em) } \
 & #h(2em) } \
 & } \
@@ -1481,23 +1481,23 @@ When using Taylor's theorem to actually build an approximation for a specific fu
 you are free to pick a larger interval, as long it encompasses the two intervals in the theorem,
 and doing so often works out to be very convenient as we shall see later.
 
-Ok, so the two intervals we're going to tie our preconditions to are the closed interval $[[c,x]]$
-and the open interval $((c,x))$.
-Recall the double parens and square brackets denote _unordered_ intervals.
+Ok, so the two intervals we're going to tie our preconditions to are the closed interval $[c|x]$
+and the open interval $(c|x)$.
+Recall the vertical bar inside parens and square brackets is our adopted notation to represent _unordered_ intervals.
 We need unordered intervals because we don't know if $x$ is greater than or less than $c$.
 
 There are exactly two preconditions and each one is tied to one of the intervals.
-The first precondition emerges from the Taylor polynomial and is tied to the closed interval $[[c,x]]$.
-The second one comes from the remainder function and is tied to the open interval $((c,x))$.
+The first precondition emerges from the Taylor polynomial and is tied to the closed interval $[c|x]$.
+The second one comes from the remainder function and is tied to the open interval $(c|x)$.
 
 Let's talk about the *first* precondition.
 Recall that the Taylor polynomial, which we introduced in @eq:taylor_polynomial, contains derivatives of the function $f$
 evaluated at the center $c$ in its coefficients.
 In fact, the Taylor polynomial coefficients start with the zero#super[th] derivative and go up to the $n$#super[th] derivative.
-Of course the zero#super[th] derivative is not really a derivative at all; it's just $f$.
-All of these derivatives must exist on the closed interval $[[c,x]]$, and they all need to be continuous.
+Of course the zero#super[th] derivative is not really a derivative at all; it's just $f$ itself.
+All of these derivatives must exist on the closed interval $[c|x]$, and they all need to be continuous.
 If we say a function is differentiable on some interval $I$, then we're saying its derivative exists on $I$.
-Now it turns out that if a function is differentiable on some interval $I$ it is also continuous on $I$.
+Now it turns out that if a function is differentiable on some interval $I$, it is also continuous on $I$.
 In other words, differentiability implies continuity.
 We can write this idea mathematically like this:
 
@@ -1511,7 +1511,7 @@ we're going to need to state the continuity property separately.
 Here's how we write the full precondition:
 
 $
-forall k:NN{k <= n-1 => "diff"[f^((k)), [[c,x]]} and "cont"[f^((n)), [[c,x]]
+forall k:NN{k <= n-1 => "diff"[f^((k)), [c|x]} and "cont"[f^((n)), [c|x]
 $
 <prop:precondition_taylor_polynomial>
 
@@ -1523,23 +1523,23 @@ Now there is a fancy way of saying this exact statement that is widely used in m
 You can write it like this:
 
 $
-f in C^((n))([[c,x]])
+f in C^((n))([c|x])
 $
 
 This says that the derivatives $f^((1))$ up to $f^((n))$ all exist and are all continuous,
 which is exactly what we said in @prop:precondition_taylor_polynomial[statement].
-You can think of $C^((n))([[c,x]])$ as a set of functions that all have the property
+You can think of $C^((n))([c|x])$ as a set of functions that all have the property
 expressed in @prop:precondition_taylor_polynomial[statement].
-The statement is pronounced as "$f$ is $k$-times continuously differentiable on an interval $[[c,x]]$".
+The statement is pronounced as "$f$ is $k$-times continuously differentiable on an interval $[c|x]$".
 
 Now let's tackle the *second* precondition.
 Recall that the remainder function, which we introduced in @eq:remainder_function, contains the $(n+1)$#super[th] derivative of $f$,
 this time evaluated at the _unknown_ value $z$.
-This derivative must exist on the open interval $((c,x))$, but it doesn't need to be continuous.
+This derivative must exist on the open interval $(c|x)$, but it doesn't need to be continuous.
 Here's how we write the second precondition:
 
 $
-"diff"[f^((n)), ((c,x))]
+"diff"[f^((n)), (c|x)]
 $
 <prop:precondition_remainder>
 
@@ -1561,28 +1561,30 @@ of statements are mostly called _hypotheses_.
 == Stating the theorem in full <ssec:full_theorem>
 
 In the last section, I talked about the preconditions for the main part of Taylor's theorem,
-which we wrote down in @prop:theorem_basic[statement].
+which we wrote down in @thm:basic[statement].
 At this point we have everything we need, preconditions and main statement, so let's throw it all into one giant statement.
 We'll place the preconditions from the last section, plus the requirements for $x$ and $c$ on the left side of an _if-then_
-statement which recall is represented by the $=>$ symbol. Everything on the left side of $=>$ is connected by $and$ operators
-because all of those statements need to be simultaneously true. The existential statement on the right side of $=>$ is only in force
-if everything on the left is satisfied. That's how _if-then_ statements work.
+statement, which you'll recall is represented by the $=>$ symbol.
+Everything on the left side of $=>$ is connected by $and$ operators
+because all of those statements need to be simultaneously true.
+The existential statement on the right side of $=>$ is only in force if everything on the left is satisfied.
+That's how _if-then_ statements work.
 
 Fair warning: this statement is going to be big and complicated, but shortly we'll make a nice, pragmatic simplification.
 
 Here's the full theorem:
 
-#mono-math(<prop:theorem_full>)[
+#mono-math(<thm:full>)[
 $
 & forall n:NN \
 & { \
 & #h(2em) forall x:RR \
 & #h(2em) { \
-& #h(4em) x in I and x != c and f in C^((n))([[c,x]]) and "diff"[f^((n)), ((c,x))] \
+& #h(4em) x in I and x != c and f in C^((n))([c|x]) and "diff"[f^((n)), (c|x)] \
 & #h(4em) => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
-& #h(6em) z in ((c,x)) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
+& #h(6em) z in (c|x) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
 & #h(4em) } \
 & #h(2em) } \
 & } \
@@ -1601,11 +1603,11 @@ In the next section we'll see how we can relax the preconditions to make a more 
 
 The latest version of our statement from the previous section represents Taylor's theorem as it emerges from the proof.
 However, if we look closely at it there is a problem.
-Remember I said that the derivative $f^((n+1))$ had to exist on the open interval $(c,x)$, but did not have to be continuous.
+Remember I said that the derivative $f^((n+1))$ had to exist on the unordered open interval $(c|x)$, but did not have to be continuous.
 Well, that is certainly true, and in that case there will definitely be a $z$ such that $f(x) = T_(n,c)(x) + R_(n,c)(x,z)$.
-Seems good, right? But what if there's a discontinuity in $f^((n+1))$ somewhere on the interval $(c,x)$?
+Seems good, right? But what if there's a discontinuity in $f^((n+1))$ somewhere on the interval $(c|x)$?
 Say $f^((n+1))$ shoots off to infinity somewhere on the interval.
-If that happens, how could we find the maximum value of $f^((n+1))(z)$ over $(c,x)$? Well, we couldn't.
+If that happens, how could we find the maximum value of $f^((n+1))(z)$ over $(c|x)$? Well, we couldn't.
 With the discontinuity landmine in there we'd be stuck.
 In this situation, Taylor's theorem is technically still true, but it has lost its usefulness as a tool for approximation.
 So what can we do?
@@ -1613,7 +1615,7 @@ Well, we can tweak the preconditions to require that $f^((n+1))$ is continuous o
 
 Let's rewrite the full theorem like this:
 
-#mono-math(<prop:theorem_pragmatic>)[
+#mono-math(<thm:pragmatic>)[
 $
 & forall n:NN \
 & { \
@@ -1623,7 +1625,7 @@ $
 & #h(4em) => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
-& #h(6em) z in ((c,x)) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
+& #h(6em) z in (c|x) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
 & #h(4em) } \
 & #h(2em) } \
 & } \
@@ -1631,11 +1633,12 @@ $
 ]
 
 In this new version of the theorem, we're still assuming $c in I$ and requiring that $x in I$,
-but we've done away with the narrow requirements on $[[c,x]]$ and $((c,x))$,
+but we've done away with the narrow requirements on the intervals $[c|x]$ and $(c|x)$,
 and replaced them with the somewhat more general statement $f in C^((n+1))(I)$.
 This general statement says that that $f^((n+1))$ is continuous over the entire interval $I$, so it definitely fixes the
-discontinuity problem we were worried about. There can be no discontinuity in $((c,x))$ because $((c,x))$ is a sub-interval of $I$.
-Because $[[c,x]]$ and $((c,x))$ are both contained within $I$, this general statement takes care of our two tightly specified preconditions
+discontinuity problem we were worried about.
+There can be no discontinuity in $(c|x)$ because $(c|x)$ is a sub-interval of $I$.
+Because $[c|x]$ and $(c|x)$ are both contained within $I$, this general statement takes care of our two tightly specified preconditions
 from before.
 As an added bonus, we also don't need to worry about whether $x$ is greater or less than $c$,
 because in either case the interval between $x$ and $c$ is contained within $I$.
@@ -1646,11 +1649,11 @@ Indeed our new precondition _implies_ the two old ones, a fact that we can write
 $
 & f in C^((n+1))(I) \
 & => \
-& f in C^((n))([[c,x]]) and "diff"[f^((n)), ((c,x))] \
+& f in C^((n))([c|x]) and "diff"[f^((n)), (c|x)] \
 $
 
-And this means our new pragmatic theorem implies the previous technical version.
-If the preconditions of the new pragmatic theorem are satisfied then so are the preconditions of the old one.
+And this means our new pragmatic theorem implies the previous, more technical version.
+If the preconditions of the new pragmatic theorem are satisfied then so are the preconditions of the technical one.
 
 Ok, it's time to take Taylor's theorem out for a spin and build some polynomial approximations.
 
@@ -1680,13 +1683,13 @@ So how do we calculate this upper bound?
 Simple. We use the _Remainder Estimation Theorem_, which is: 
 
 $
-forall z:RR {z in [[c,x]] => |R_(n,c)(x,z)| <= M/(n+1)! |x-c|^(n+1)}
+forall z:RR {z in [c|x] => |R_(n,c)(x,z)| <= M/(n+1)! |x-c|^(n+1)}
 $
 
-This statement says that for any value of $z$ that we might pick in the interval $[[c,x]]$, the absolute value of the remainder
+This statement says that for any value of $z$ that we might pick in the interval $[c|x]$, the absolute value of the remainder
 function is going to be less than or equal to that expression on the right of the inequality.
 Now sometimes people don't even bother to include the $z$ and just give a form of the remainder function that is
-assumed to be the maximum value over the closed interval $[[c,x]]$, which simplifies things quite a bit:
+assumed to be the maximum value over the closed interval $[c|x]$, which simplifies things quite a bit:
 
 $
 |R_(n,c)(x)| <= M/(n+1)! |x-c|^(n+1)
@@ -1700,12 +1703,12 @@ The absolute value is expressing that we don't really care if our error is high 
 But what's that variable $M$ for?
 It's a custom value that we pick for each calculation that has to be an upper bound on value of the
 $(n+1)$#super[th] derivative of our function over the closed interval between $c$ and $x$.
-Recall that the notation we are using for the closed interval between $c$ and $x$
-when we don't know the relative sizes of the values is $[[c,x]]$.
+Remember that the notation we are using for the closed interval between the center $c$ and $x$
+when we don't know the relative sizes of the values is $[c|x]$.
 Here's how we say all of that stuff about $M$ in mathematical language:
 
 $
-M >= sup_(t in [[c,x]]) |f^((n+1)) (t)|
+M >= sup_(t in [c|x]) |f^((n+1)) (t)|
 $
 
 That $sup$ function gives us the _least upper bound_ over the interval, so all we need to do is pick an $M$ that we know for sure
@@ -1776,7 +1779,8 @@ $
 & |R_(5,0)(x)| <= 0.00032599188 \
 $
 
-Wow, that upper bound on the error is way smaller than the 0.01 that we originally said we were willing to tolerate as an error.
+Wow! That upper bound on the error is way smaller than the 0.01 that we originally said we were willing to tolerate as an error,
+so we're in good shape over the interval from zero out to $pi/4$ and $-pi/4$
 
 Let's see what happens if evaluate sine at $180 degree$ ($pi " rad"$).
 This calculation will give us an upper bound on the error all the way from zero to $180 degree$.
