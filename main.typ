@@ -305,7 +305,8 @@ In everyday English, there are three kinds of sentences:
 - Imperative which give an instruction or a command
 - Declarative which simply assert something is true
 
-That last one, the _declarative sentence_, has a parallel in mathematics called the _mathematical statement_.
+That last one, the _declarative sentence_, is the kind of sentence that we mostly work with in mathematics,
+and it has a parallel in mathematics called the _mathematical statement_.
 In English, declarative sentences can be either true or false.
 For example, I can say that "the sky is blue", but you can look up and perhaps see that the sky is in fact grey.
 Similarly, a mathematical statement is either true or false.
@@ -335,17 +336,53 @@ These logical operators come from _propositional logic_ and are more or less ide
 any computer programming you will very likely be familiar with.
 
 There are #underline[just five] logical operators.
-Their names and symbols are: And $and$, Or $or$, Not $not$, Implies $=>$, and if-and-only-if $<=>$ (aka iff and equivalence).
+Let's summarize them in a table so that you see how to write them using symbols and get a sense of how they work.
+In the following table, I'll use the letters P and Q as placeholders for any mathematical statement,
+even complex ones that are themselves formed using the logical operators.
+
+// Create the 4-column table
+#table(
+    // Set up.
+    columns: (auto, auto, auto, auto),
+    inset: 8pt,
+    align: (left, left, left, left),
+    stroke: 0.5pt + luma(200),
+
+    // Header row.
+    table.header([Name], [Written], [Pronounced], [How it works]),
+
+    // Data rows.
+    [Conjunction], [$P and Q$], [P *and* Q],
+    [Both P and Q must be true for the whole statement to be true.],
+
+    [Disjunction], [$P or Q$], [P *or* Q],
+    [Either P or Q or both of them have to be true for the whole statement to be true.],
+
+    [Negation], [$not P$], [*not* P],
+    [P must be false for the statement to be true.],
+
+    [Conditional], [$P => Q$],[*if* P *then* Q \ or you can say \ P *implies* Q],
+    [If P is true then Q must also be true for the whole statement to be true.
+     Weirdly, if P is false then all bets are off
+     and the statement is true regardless of whether Q is true or false.],
+
+    [Biconditional], [$P <=> Q$], [P *if and only if* Q],
+    [Both P and Q have to be the same, either both true or both false, for the whole statement to be true.
+     This one is sometimes called *equivalence* and it is sometimes written $P "iff" Q$.],
+)
+
 Now spoiler alert! These five operators can be reduced to just one called NAND, and this is often done in computer circuits for efficiency,
 but in mathematics we keep all five operators to maximize the descriptive power of our statements.
 It would be very challenging to read a complex mathematical statement if it were entirely encoded using only the NAND operator.
 Mathematics, although formal and technical, is ultimately a language whose purpose is communication between humans, at least for now.
 
-So we mentioned propositional logic. In fact, mathematics is based on something called _predicate logic_,
-an extension to propositional logic that includes _predicates_ and _quantifiers_, which we'll discuss next.
+So we we've been talking a bit about propositional logic.
+In fact, mathematics is based on something called _predicate logic_,
+which is an extension to propositional logic that includes things called _predicates_ and _quantifiers_. We'll discuss those next.
+Predicates are just simple statements about one or more objects, or _nouns_ if you prefer, in the language.
 Full predicate logic includes all kinds of predicates, but it turns out that mathematics is based on a restricted form of
 predicate logic that includes #underline[only four predicates]. These were alluded to earlier when we talked about the four kinds
-of mathematical statements. They are $=$, $in$, $#true$, and $#false$.
+of fundamental mathematical statements. They are $=$, $in$, $#true$, and $#false$.
 The first two have placeholders on either side which accept the names of objects,
 so that you can write two objects are equal, $a=b$,
 and you can write that one object is a member of another _set_ object, $a in S$.
@@ -414,7 +451,7 @@ That's what we'll be doing in this paper.
 
 == Quantifiers <ssec:quantifiers>
 
-Before we look at the objects that are directly related to Taylor's theorem, let's briefly talk about the most important piece of
+Ok, let's briefly talk about the most important piece of
 mathematical machinery that you've (probably) never heard of, _quantifiers_.
 
 Maybe at some point during your mathematical education you asked how do I know which letters in an an equation
@@ -480,7 +517,6 @@ If you know a bit of coding, there's a nice analogy to quantifiers that you can 
 For the universal quantifier, write a loop that checks that a statement is true for every iteration of the loop and if it is,
 return true.
 
-#pagebreak()
 Here's an example for the statement $forall n:NN {n+n=2n}$ written in Java:
 
 ```java
