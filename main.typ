@@ -1616,7 +1616,7 @@ $
 & { \
 & #h(2em) forall x:RR \
 & #h(2em) { \
-& #h(4em) x in I and x != c and f in C^((n))([c|x]) and "diff"[f^((n)), (c|x)] \
+& #h(4em) x in I and c in I and x != c and f in C^((n))([c|x]) and "diff"[f^((n)), (c|x)] \
 & #h(4em) => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
@@ -1657,7 +1657,7 @@ $
 & { \
 & #h(2em) forall x:RR \
 & #h(2em) { \
-& #h(4em) x in I and x != c and f in C^((n+1))(I) \
+& #h(4em) x in I and c in I and x != c and f in C^((n+1))(I) \
 & #h(4em) => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
