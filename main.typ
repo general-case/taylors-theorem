@@ -1228,7 +1228,7 @@ In contrast, the domain of the natural log function $ln$ is the positive reals, 
 Here's the updated version of our evolving statement that includes the interval requirement:
 
 $
-forall n:NN{forall x:RR{x in I and x != c => f(x) = T_(n,c)(x) + R_(n,c)(x)}}
+forall n:NN{forall x:RR{c in I and x in I and x != c => f(x) = T_(n,c)(x) + R_(n,c)(x)}}
 $
 
 We're assuming that $I$ contains the center $c$. We have also stipulated that $x!=c$.
@@ -1269,10 +1269,10 @@ For situations like this we use the existential quantifier.\
 Let's do another re-work:
 
 $
-forall n:NN{forall x:RR{x in I and x != c => exists z:RR{f(x) = T_(n,c)(x) + R_(n,c)(x,z)}}}
+forall n:NN{forall x:RR{c in I and x in I and x != c => exists z:RR{f(x) = T_(n,c)(x) + R_(n,c)(x,z)}}} #h(2em)
 $
 
-Now in Taylor's theorem the value of $z$ lives somewhere _in between_ the center $c$ and the value of $x$.
+Now in Taylor's theorem, the value of $z$ lives somewhere _in between_ the center $c$ and the value of $x$.
 The tricky part is we don't know if the value of $x$ is bigger or smaller than $c$, so in order to say that $z$ lies between
 the two, we have to account for both situations.
 In other words, we have to say where $z$ is when $x>c$ *and* when $x<c$.
@@ -1317,7 +1317,7 @@ $
 & { \
 & #h(2em) forall x:RR \
 & #h(2em) { \
-& #h(4em) x in I and x != c => \
+& #h(4em) c in I and x in I and x != c => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
 & #h(6em) z in (c|x) and f(x) = T_(n,c)(x) + R_(n,c)(x,z)  \
@@ -1345,7 +1345,7 @@ We just have a couple of picayune details that we need to include.
 Almost all theorems have _preconditions_, constraints on objects that specify exactly under what circumstances
 the main statement in the theorem applies.
 Taylor's theorem is no exception, so we'll need to specify those preconditions.
-However, in order to formulate the preconditions, we first need to understand some important properties of functions
+However, in order to formulate the preconditions, we'll first need to understand some important properties of functions
 that come from the world of calculus. Let's take a look at those next.
 
 
@@ -1552,7 +1552,7 @@ $
 <prop:precondition_taylor_polynomial>
 
 Remember $n$ represents the degree of the Taylor polynomial, so here we're saying that all of the functions
-from $f^((0))$ up to $f^((n-1))$ are differentiable which means that the derivatives $f^((1))$ up to $f^((n))$ all exist.
+from $f^((0))$ up to and including $f^((n-1))$ are differentiable which means that the derivatives $f^((1))$ up to $f^((n))$ all exist.
 Additionally, on the right side of the *and* operator, we're saying that the $f^((n))$ itself is continuous.
 
 Now there is a fancy way of saying this exact statement that is widely used in mathematics.
@@ -1571,7 +1571,7 @@ The statement is pronounced as "$f$ is $k$-times continuously differentiable on 
 Now let's tackle the *second* precondition.
 Recall that the remainder function, which we introduced in @eq:remainder_function, contains the $(n+1)$#super[th] derivative of $f$,
 this time evaluated at the _unknown_ value $z$.
-This derivative must exist on the open interval $(c|x)$, but it doesn't need to be continuous.
+This derivative must exist on the _open_ interval $(c|x)$, but it doesn't need to be continuous.
 Here's how we write the second precondition:
 
 $
@@ -1616,7 +1616,7 @@ $
 & { \
 & #h(2em) forall x:RR \
 & #h(2em) { \
-& #h(4em) x in I and c in I and x != c and f in C^((n))([c|x]) and "diff"[f^((n)), (c|x)] \
+& #h(4em) c in I and x in I and x != c and f in C^((n))([c|x]) and "diff"[f^((n)), (c|x)] \
 & #h(4em) => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
@@ -1657,7 +1657,7 @@ $
 & { \
 & #h(2em) forall x:RR \
 & #h(2em) { \
-& #h(4em) x in I and c in I and x != c and f in C^((n+1))(I) \
+& #h(4em) c in I and x in I and x != c and f in C^((n+1))(I) \
 & #h(4em) => \
 & #h(4em) exists z:RR \
 & #h(4em) { \
@@ -2058,15 +2058,62 @@ is shifted to calculating the power of 2.
 
 As we've seen Taylor's theorem is strictly a statement about the relationship of the polynomial approximation of a function to the remainder,
 aka the error.
-But you've probably come across textbooks and other materials that talk about Taylor's theorem being used to _define_ functions,
+But you've probably come across textbooks and other materials that talk about Taylor's theorem being used to actually _define_ functions,
+not just approximate them,
 especially the transcendental ones. So what's that all about?
 Well imagine what happens if you increase the degree of the Taylor polynomial without stopping, or as mathematicians say _without bound_.
-If you do that the remainder will shrink to a vanishingly small quantity and, _in the limit_, all the way to zero in fact.
-At that point, your polynomial won't just be an approximation of the function; it will actually _equal_ the function!
-Also, as we learned earlier, an infinite degree polynomial is not really a polynomial; it's a power series.
-This is all subject to certain caveats of course, but that's true of almost anything we say in mathematics.
+If you do that your _finite_ Taylor polynomial will turn into an _infinite_ Taylor series,
+and you might hope that the remainder will shrink to a vanishingly small quantity and in fact, _in the limit_, all the way to zero.
+If this happens, your polynomial won't just be an approximation of the function; it will actually _equal_ the function!
+Real functions that do what we just outlined as the degree increases without bound are called _real analytic_.
+That is, they can be represented by a Taylor series.
+But there's a catch of course. There always is, right?
+In fact there are two catches, so let's go over those.
 
-Taylor series representation theorem
+*Catch number one:* if we're going to crank up the degree of the Taylor polynomial without bound, i.e. turn it into a Taylor series,
+we're going to need derivatives of the function for all of those terms.
+In other words, the function must have _derivatives of every order_, or said another way, it must be _infinitely differentiable_.
+In the previous section, we saw that was indeed the case for sine, cosine, and the exponential function.
+In fact, it's the case for a lot of functions, but it's on you to show that via a proof.
+Here's the statement of the infinitely differentiable property which for convenience we'll package as a macro:
+
+$
+"idiff"[f,I] := forall n:NN{"diff"[f^((n)),I]}
+$
+
+*Catch number two:* that Taylor series has to converge to an actual value for each $x$ in the interval, say $I$, that we're working with;
+it can't just blow up,
+and moreover, it has to converge to the value of the function at $x$, i.e. $f(x)$.
+Said another way, the remainder has to shrink to zero as the degree goes to infinity.
+Let's write that as a mathematical statement, which again we'll set up as a macro:
+
+$
+& "converges"[I] := \
+& forall c,x,z:RR{c in I and x in I and x != c and z in (c,x) => lim_(n->oo) R_(n,c)(x, z) = 0} \
+$
+
+Again, it's on you to show that this is the case in a proof.
+Also, notice that we had to quantify $z$ because it appears in the remainder function.
+
+If you can do all of that then you have shown that the function does indeed equal its Taylor series and is consequently _analytic_.
+Written simply the analytic statement looks like this:
+
+$
+f(x) = sum_(n=0)^oo (f^((n))(c))/n! (x-c)^n
+$
+
+But when we quantify the variables, add in the preconditions, and add a macro for good measure, the full statement looks like this:
+
+$
+& "analytic"[f,I] := \
+& forall c,x,:RR{c in I and x in I and x != c => f(x) = sum_(n=0)^oo (f^((n))(c))/n! (x-c)^n} \
+$
+
+Putting all of this together we get the _Taylor series representation theorem_, which using our macros, we can write like this:
+
+$
+"idiff"[f,I] and "converges"[I] => "analytic"[f,I]
+$
 
 
 = But how do we get the derivatives? <sec:getting_the_derivatives>
