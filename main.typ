@@ -2064,9 +2064,10 @@ especially the transcendental ones. So what's that all about?
 Well imagine what happens if you increase the degree of the Taylor polynomial without stopping, or as mathematicians say _without bound_.
 If you do that your _finite_ Taylor polynomial will turn into an _infinite_ Taylor series,
 and you might hope that the remainder will shrink to a vanishingly small quantity and in fact, _in the limit_, all the way to zero.
-If this happens, your polynomial won't just be an approximation of the function; it will actually _equal_ the function!
+If this does happen, you won't just have a polynomial approximation of the function;
+you will a Taylor series that actually _equals_ the function!
 Real functions that do what we just outlined as the degree increases without bound are called _real analytic_.
-That is, they can be represented by a Taylor series.
+That is, they can be represented exactly by a Taylor series.
 But there's a catch of course. There always is, right?
 In fact there are two catches, so let's go over those.
 
@@ -2074,26 +2075,29 @@ In fact there are two catches, so let's go over those.
 we're going to need derivatives of the function for all of those terms.
 In other words, the function must have _derivatives of every order_, or said another way, it must be _infinitely differentiable_.
 In the previous section, we saw that was indeed the case for sine, cosine, and the exponential function.
-In fact, it's the case for a lot of functions, but it's on you to show that via a proof.
+In fact, it's the case for a lot of functions, but it's up to you to show that via a proof.
 Here's the statement of the infinitely differentiable property which for convenience we'll package as a macro:
 
 $
 "idiff"[f,I] := forall n:NN{"diff"[f^((n)),I]}
 $
 
-*Catch number two:* that Taylor series has to converge to an actual value for each $x$ in the interval, say $I$, that we're working with;
+A statement like this can usually be proven by _induction_. I won't go into the details here.
+
+*Catch number two:* that Taylor series has to converge to an actual value for each $x$ in the interval $I$ that we're working with;
 it can't just blow up,
 and moreover, it has to converge to the value of the function at $x$, i.e. $f(x)$.
-Said another way, the remainder has to shrink to zero as the degree goes to infinity.
+Said another way, the remainder function has to shrink to zero as the degree goes to infinity.
 Let's write that as a mathematical statement, which again we'll set up as a macro:
 
 $
-& "converges"[I] := \
-& forall c,x,z:RR{c in I and x in I and x != c and z in (c,x) => lim_(n->oo) R_(n,c)(x, z) = 0} \
+& "converges"[R,I] := \
+& forall c,x,z:RR{c in I and x in I and x != c and z in (c|x) => lim_(n->oo) R_(n,c)(x, z) = 0} \
 $
 
 Again, it's on you to show that this is the case in a proof.
-Also, notice that we had to quantify $z$ because it appears in the remainder function.
+Usually, you can do that with one of the standard convergence tests.
+By the way, notice that we had to quantify $z$ because it appears in the remainder function.
 
 If you can do all of that then you have shown that the function does indeed equal its Taylor series and is consequently _analytic_.
 Written simply the analytic statement looks like this:
@@ -2102,7 +2106,8 @@ $
 f(x) = sum_(n=0)^oo (f^((n))(c))/n! (x-c)^n
 $
 
-But when we quantify the variables, add in the preconditions, and add a macro for good measure, the full statement looks like this:
+When we quantify the variables, add in the preconditions, and bundle everything in a macro for good measure,
+the full statement looks like this:
 
 $
 & "analytic"[f,I] := \
@@ -2114,6 +2119,78 @@ Putting all of this together we get the _Taylor series representation theorem_, 
 $
 "idiff"[f,I] and "converges"[I] => "analytic"[f,I]
 $
+<thm:analytic>
+
+In words, if a function is infinitely differentiable over an interval and
+it's Taylor polynomial remainder function converges to zero as $n$ grows without bound, then the function is analytic on that interval,
+meaning it can be _written_ or _represented_ as a Taylor series over the interval.
+
+As an aside, it's worth pointing out that many theorems in mathematics have form of the @thm:analytic[theorem].
+That is, they have the form "if some annoying details are the case, then something interesting and useful is the case".
+For example, a theorem might look something like this:
+
+$
+"detail_0"[f,I] and "detail_1"[f, I] and "detail_2"[f, I] => "interestingFact"[f,I]
+$
+
+If you have a theorem like this, you only need to show that the details on the left side of the conditional symbol, $=>$,
+collectively known as the antecedent, are true in order to establish that the interesting fact to the right, known as the consequent,
+is true. The _inference_ rule in the _predicate calculus_ that allows you to do this is called _modus ponens_.
+Now all of this may be a bit too much information, and if so don't worry about it.
+As I said earlier, we're not going to write any proofs in this paper.
+
+Before we move on, I just can't resist showing you that $e^x$ is indeed analytic because @thm:analytic[theorem] makes it very easy.
+
+First job is to show $"idiff"[exp,RR]$.
+Well, if you take a sneak peak at the next section you'll discover that the derivative of $e^x$ is just $e^x$,
+which if you think about means $e^x$ is infinitely differentiable. Ok, first job done.
+
+Second job is to show $"converges"[I]$,
+meaning the remainder function in Taylor's theorem for $e^x$ goes to zero as the degree $n$ goes to infinity.
+
+Recall the remainder function was:
+
+#restate(<eq:remainder_function>)
+
+We'll use zero as the center and plug-in $e^x$ as our function.
+Now because we know the derivatives of $e^x$ are all just $e^x$ our remainder function simplifies to this:
+
+$
+R_(n,0)(x, z) = e^(z)/(n+1)!x^(n+1)
+$
+
+And our convergence requirement simplifies quite a bit too:
+
+$
+& forall x,z:RR{x != 0 and z in (0|x) => lim_(n->oo) e^(z)/(n+1)!x^(n+1) = 0} \
+$
+
+To show this requirement is true we get to assume the stuff to the left of the conditional operator $=>$ and then use that stuff
+to establish that the limit on the right is just zero.
+Ok, because $z$ lies _between_ 0 and $x$, which could be negative, we know this is the case:
+
+$
+e^z < e^(|x|)
+$
+
+So we can conclude:
+
+$
+|R_(n,0)(x, z)| < e^(|x|)/(n+1)!|x|^(n+1)
+$
+
+Well, the right side of the previous inequality is bigger than our remainder, so if it goes to zero as $n$ increases without bound
+then our remainder definitely goes to zero.
+So all we need to show is this:
+
+$
+& forall x:RR{x != 0 => lim_(n->oo) e^(|x|) (|x|^(n+1))/(n+1)! = 0} \
+$
+
+For each $x$, $e^(|x|)$ is essentially constant, but $|x|^(n+1)$ and $(n+1)!$ are going to grow like crazy as $n$ shoots off to infinity.
+But which one grows faster? Yes, the factorial in the denominator does, so it's going to drag that limit to zero and with it the remainder.
+Second job done.
+We have shown that $e^x$ is indeed analytic.
 
 
 = But how do we get the derivatives? <sec:getting_the_derivatives>
@@ -2319,7 +2396,7 @@ Also notice that the odd numbered derivatives evaluated at zero alternate betwee
 What we end up with is this:
 
 $
-sin x = x/1! - (x^3)/3! + x^5/5! - x^7/7! + dots.h.c
+sin x = x/1! - (x^3)/3! + x^5/5! - x^7/7! + dots.c
 $
 
 And there you have it.
@@ -2442,9 +2519,11 @@ $
 lim_(n->oo)(1 + x/n)^n = lim_(n->oo) sum_(k=0)^n x^k/k!
 $
 
-That infinite series on the right is a Maclaurin series, and in particular it's the one we got from Euler's compound interest
+That infinite series on the right is a Maclaurin series.
+I mean we know it is because it has the exact structure of a Maclaurin series.
+In particular, it's the Maclaurin series we got from Euler's compound interest
 definition of the exponential function.
-So the punch-line of all of these manipulations is:
+So the punch-line of all of this work is:
 
 $
 e^x = lim_(n->oo) sum_(k=0)^n x^k/k!
@@ -2455,13 +2534,25 @@ We started with Euler's definition of the exponential function that essentially 
 and, by using the binomial theorem, we were able to go directly to the Maclaurin series for the exponential function.
 No derivatives were required along the way.
 
+But wait there's more! Let me write out the first few terms of the Maclaurin series we just found for $e^x$:
+
+$
+1 + x + x^2/2! + x^3/3! + dots.c
+$
+
+Look at what happens if you differentiate that Maclaurin series term-by-term.
+Yep, you get the same damn Maclaurin series back again.
+What does that tell you?
+Well, it tells you that the derivative of $e^x$ is just $e^x$
+So we got those pesky exponential function derivatives after all. They're all just $e^x$.
+
 Before we finish up this section, here's a little extra tidbit that you may find interesting.
 You may have wondered why the exponential function is called _the_ exponential function.
 After all, there are many exponential functions, $2^x$, $3^x$, $pi^x$, and on and on, so what makes $e^x$ so special?
 Well, it's because of a property that comes right out of that very first definition of $e^x$
 we gave back in @eq:exponential_function_differential_form.
 If $e^0 = 1$ and $exp'(x) = exp(x)$ then the gradient of $e^x$ at $x=0$ is 1.
-All exponential functions pass through the point $(0,1)$, but none other than the exponential function has a slope of 1 at $x=0$.
+All exponential functions pass through the point $(0,1)$, but only _the_ exponential function has a slope of 1 at $x=0$.
 That makes $e^x$ kind of special, perhaps even _natural_.
 
 
