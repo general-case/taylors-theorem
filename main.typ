@@ -2587,7 +2587,10 @@ for a whole variety of other functions, like the trig functions for example, whe
 
 = Conclusion <sec:conclusion>
 
+Let's recap everything we've learned.
 
+
+// AI Disclaimer.
 #v(1fr)
 #line(length: 100%, stroke: 0.4pt + luma(200))
 #v(4pt)
