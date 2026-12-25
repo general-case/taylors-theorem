@@ -18,4 +18,4 @@ jobs:
           retain_days: 0 # Set to 0 to delete all runs, or e.g. 7 to keep the last week
           keep_minimum_runs: 0 # Minimum number of runs to keep per workflow
           delete_workflow_pattern: "pages-build-deployment"
-          dry_run: true
+          dry_run: false
