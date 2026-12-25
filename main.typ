@@ -139,7 +139,7 @@ You can think of statements like these as _intellectual handholds_ that you can 
 grab on to as you scale the heights of the mathematical edifice.
 They express ideas that you can _take to the bank_; that you can always count on.
 
-Also, you should know that mathematics is mostly written in an informal but highly stylized language,
+Also, you should know that mathematics is mostly written in informal but highly stylized, natural language,
 but for each piece of informal language there is a formal counterpart that sometimes looks a bit like computer code
 (especially the way I write it).
 I'll introduce the formal notation first because it is more precise and is often easier to follow.
@@ -437,7 +437,7 @@ Provided you apply the rules correctly at each stage you'll have a proof of the 
 By the way, all arguments are technically tree structures, and you will come across the exact same concept if you take a rhetoric
 class or study law.
 If you're looking at a traditional proof in a mathematics textbook,
-the proof will be written in that stylized, mathematical language that we mentioned previously,
+the proof will be written in that stylized, mathematical language that we discussed previously,
 so the tree structure won't necessarily be apparent, but you can rest assured it's there, buried in the technical language of the argument.
 
 I won't be covering proofs in detail here because it would just be too much for this (hopefully) short-ish paper,
@@ -445,7 +445,7 @@ but if you're interested in finding out more, the books "How to prove it" by Dan
 and "Using Z" (first 10 chapters) by Jim Woodcock and Jim Davies @usingz are fantastic resources.
 To be honest, most people working in technical disciplines like the sciences or engineering never actually build mathematical proofs.
 They leave the proof writing to the mathematicians (or AI).
-Instead, they pull an existing proof _off the shelf_ and use it, kind of like you would for a recipe for say oatmeal raisin cookies.
+Instead, they pull an existing proof _off the shelf_ and use it, kind of like how you would for a recipe for say oatmeal raisin cookies.
 That's what we'll be doing in this paper.
 
 
@@ -2058,14 +2058,13 @@ is shifted to calculating the power of 2.
 
 As we've seen Taylor's theorem is strictly a statement about the relationship of the polynomial approximation of a function to the remainder,
 aka the error.
-But you've probably come across textbooks and other materials that talk about Taylor's theorem being used to actually _define_ functions,
-not just approximate them,
-especially the transcendental ones. So what's that all about?
-Well imagine what happens if you increase the degree of the Taylor polynomial without stopping, or as mathematicians say _without bound_.
-If you do that your _finite_ Taylor polynomial will turn into an _infinite_ Taylor series,
+But, you've probably come across textbooks and other materials that talk about Taylor's theorem being involved in actually _defining_ functions
+as Taylor series as opposed to just approximating them, especially the transcendental ones. So what's that all about?
+Well, imagine what happens if you increase the degree of the Taylor polynomial without stopping, or as mathematicians say _without bound_.
+If you do that, your _finite_ Taylor polynomial will turn into an _infinite_ Taylor series,
 and you might hope that the remainder will shrink to a vanishingly small quantity and in fact, _in the limit_, all the way to zero.
 If this does happen, you won't just have a polynomial approximation of the function;
-you will a Taylor series that actually _equals_ the function!
+you will have a Taylor series that actually _equals_ the function!
 Real functions that do what we just outlined as the degree increases without bound are called _real analytic_.
 That is, they can be represented exactly by a Taylor series.
 But there's a catch of course. There always is, right?
@@ -2091,22 +2090,25 @@ Said another way, the remainder function has to shrink to zero as the degree goe
 Let's write that as a mathematical statement, which again we'll set up as a macro:
 
 $
-& "converges"[R,I] := \
+& "converges"[f,I] := \
 & forall c,x,z:RR{c in I and x in I and x != c and z in (c|x) => lim_(n->oo) R_(n,c)(x, z) = 0} \
 $
 
 Again, it's on you to show that this is the case in a proof.
-Usually, you can do that with one of the standard convergence tests.
+As an an example, I'll show you how to prove or _demonstrate_ convergence for the exponential function $e^x$ at the end of this section;
+it's actually not that difficult.
 By the way, notice that we had to quantify $z$ because it appears in the remainder function.
 
-If you can do all of that then you have shown that the function does indeed equal its Taylor series and is consequently _analytic_.
-Written simply the analytic statement looks like this:
+If you can show that the two things we just discussed for a function $f$ over an interval $I$ are the case,
+then you have established that the function $f$ does indeed equal its Taylor series everywhere over the interval $I$
+and is consequently _analytic_ over $I$.
+The basic analytic statement looks like this:
 
 $
 f(x) = sum_(n=0)^oo (f^((n))(c))/n! (x-c)^n
 $
 
-When we quantify the variables, add in the preconditions, and bundle everything in a macro for good measure,
+However, when we quantify all the variables, add in the necessary preconditions, and bundle everything as a macro for good measure,
 the full statement looks like this:
 
 $
@@ -2114,15 +2116,16 @@ $
 & forall c,x,:RR{c in I and x in I and x != c => f(x) = sum_(n=0)^oo (f^((n))(c))/n! (x-c)^n} \
 $
 
-Putting all of this together we get the _Taylor series representation theorem_, which using our macros, we can write like this:
+Putting all of this together we get a statement known as the _Taylor series representation theorem_,
+which using our macros, we can write pretty concisely like this:
 
 $
-"idiff"[f,I] and "converges"[I] => "analytic"[f,I]
+"idiff"[f,I] and "converges"[f,I] => "analytic"[f,I]
 $
 <thm:analytic>
 
-In words, if a function is infinitely differentiable over an interval and
-it's Taylor polynomial remainder function converges to zero as $n$ grows without bound, then the function is analytic on that interval,
+In words, the theorem says that if a function is infinitely differentiable over an interval and
+its Taylor polynomial remainder function converges to zero as $n$ grows without bound, then the function is analytic on that interval,
 meaning it can be _written_ or _represented_ as a Taylor series over the interval.
 
 As an aside, it's worth pointing out that many theorems in mathematics have form of the @thm:analytic[theorem].
@@ -2134,18 +2137,18 @@ $
 $
 
 If you have a theorem like this, you only need to show that the details on the left side of the conditional symbol, $=>$,
-collectively known as the antecedent, are true in order to establish that the interesting fact to the right, known as the consequent,
+collectively known as the _antecedent_, are true in order to establish that the interesting fact to the right, known as the _consequent_,
 is true. The _inference_ rule in the _predicate calculus_ that allows you to do this is called _modus ponens_.
-Now all of this may be a bit too much information, and if so don't worry about it.
-As I said earlier, we're not going to write any proofs in this paper.
+Now if all of this feels like too much information, don't worry about it.
+As I mentioned earlier, we're not going to be covering proofs in detail in this paper.
 
 Before we move on, I just can't resist showing you that $e^x$ is indeed analytic because @thm:analytic[theorem] makes it very easy.
 
-First job is to show $"idiff"[exp,RR]$.
+First job: show that $"idiff"[exp,RR]$.
 Well, if you take a sneak peak at the next section you'll discover that the derivative of $e^x$ is just $e^x$,
-which if you think about means $e^x$ is infinitely differentiable. Ok, first job done.
+which if you think about it means $e^x$ is infinitely differentiable. Ok, first job done.
 
-Second job is to show $"converges"[I]$,
+Second job: show that $"converges"[exp,RR]$,
 meaning the remainder function in Taylor's theorem for $e^x$ goes to zero as the degree $n$ goes to infinity.
 
 Recall the remainder function was:
@@ -2167,7 +2170,8 @@ $
 
 To show this requirement is true we get to assume the stuff to the left of the conditional operator $=>$ and then use that stuff
 to establish that the limit on the right is just zero.
-Ok, because $z$ lies _between_ 0 and $x$, which could be negative, we know this is the case:
+Ok, because $z$ lies somewhere _between_ 0 and $x$ -- and both $x$ and $z$ can be negative by the way --
+then we know this next statement is definitely the case:
 
 $
 e^z < e^(|x|)
@@ -2188,9 +2192,12 @@ $
 $
 
 For each $x$, $e^(|x|)$ is essentially constant, but $|x|^(n+1)$ and $(n+1)!$ are going to grow like crazy as $n$ shoots off to infinity.
-But which one grows faster? Yes, the factorial in the denominator does, so it's going to drag that limit to zero and with it the remainder.
+But which one grows faster?
+Yes, the factorial in the denominator does, big time, so it's going to drag that limit down to zero and with it the remainder.
+This conclusion is based on the well-known mathematical fact $lim_(n->oo)(a^n)/n! = 0$ for some fixed number $a$.
+
 Second job done.
-We have shown that $e^x$ is indeed analytic.
+We have shown that $e^x$ is indeed analytic. Nice!
 
 
 = But how do we get the derivatives? <sec:getting_the_derivatives>
