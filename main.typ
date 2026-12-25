@@ -2587,6 +2587,7 @@ for a whole variety of other functions, like the trig functions for example, whe
 
 = Conclusion <sec:conclusion>
 
+When I started on this project I imagined writing a short paper, say 10 pages or so.
 Let's recap everything we've learned.
 
 
